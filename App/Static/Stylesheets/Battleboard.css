@@ -1,0 +1,12 @@
+.Battleboard {
+	float: right;
+	width: 80vw;
+	height: 100vh;
+
+	background: linear-gradient(to right, rgb(35, 35, 43), rgb(45, 45, 53));
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/*flex-direction: column; */
+}

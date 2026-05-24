@@ -1,0 +1,13 @@
+@font-face {
+	font-family: "OpenSans";
+	src: url("../Fonts/OpenSans/OpenSans-Light.ttf");
+}
+* {
+	font-family: OpenSans;
+	font-weight: normal;
+	color: white;
+}
+body {
+	padding: 0;
+	margin: 0;
+}

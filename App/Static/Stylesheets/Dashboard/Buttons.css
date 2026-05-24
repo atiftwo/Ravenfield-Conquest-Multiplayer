@@ -1,0 +1,38 @@
+.Dashboard .Dashboard-Buttons {
+	display: grid;
+	grid-template-columns: 90%;
+	justify-content: center;
+}
+.Dashboard .Dashboard-Buttons button {
+	display: flex;
+	align-items: center;
+
+	/* margin: 0 auto; */
+	margin-top: 10px;
+	width: 100%;
+
+	padding: 10px 0;
+
+	border: none;
+	border-radius: 3%;
+
+	transition: 200ms;
+	background: rgb(51, 51, 58);
+
+	box-shadow: 1cm black;
+}
+.Dashboard .Dashboard-Buttons button:hover {
+	background:  rgb(48, 48, 54);
+}
+.Dashboard .Dashboard-Buttons button:active {
+	background:  rgb(38, 38, 43);
+}
+
+
+.Dashboard .Dashboard-Buttons button * {
+	font-size: 1.2vw;
+	letter-spacing: 0.1rem;
+
+	display: inline;
+	float: left;	
+}
