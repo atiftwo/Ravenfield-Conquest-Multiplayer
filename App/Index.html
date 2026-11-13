@@ -5,44 +5,29 @@
 		<link rel="stylesheet" href="Static/Stylesheets/Dashboard/Dashboard.css"></link>
 		<link rel="stylesheet" href="Static/Stylesheets/Dashboard/Statistics.css"></link>
 		<link rel="stylesheet" href="Static/Stylesheets/Dashboard/Buttons.css"></link>
-		<link rel="stylesheet" href="Static/Stylesheets/Dashboard/Footer.css"></link>
+		<!-- <link rel="stylesheet" href="Static/Stylesheets/Dashboard/Footer.css"></link> -->
 
 		<link rel="stylesheet" href="Static/Stylesheets/Main.css"></link>
 		<link rel="stylesheet" href="Static/Stylesheets/Battleboard.css"></link>
 		<script src="https://kit.fontawesome.com/942c84122f.js" crossorigin="anonymous"></script>
-		<script src="Static/Dashboard.js"></script>
+		<script src="Static/ClientSide.js"></script>
+		<!-- <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.1/dist/htmx.min.js" integrity="sha384-Qp9rdC8H7EqOoX+nR0P3RPG2Noji+qdwJlGpfzwQJsfOpp3sGwIdSP9xO3+UlEhn" crossorigin="anonymous"></script> -->
 	</head>
 	<body>
 		<div class="Dashboard">
-				<h1 id="TurnIndicator"><p>Eagle's</p> turn</h1>
+			<h1 id="currentTeamIndicator"><p>Eagle's</p> turn</h1>
 
 			<div class="Dashboard-Statistics">
-				<h1>Gold: <p>$100</p></h1>
-				<h1>Research Points: <p>8</p></h1>
-				<h1>Battalions: <p>3/15</p></h1>
+				<h1>Gold: <p id="gold">$100</p></h1>
+				<h1>Research Points: <p id="researchPoints">8</p></h1>
+				<h1>Battalions: <p class="TotalBattalionsDisplay"><p id="totalBattalions">3</p>/15</p></h1>
 			</div>
 
 			<div class="Dashboard-Buttons">
-				<button style="margin-top: 16px;">
-					<i style="padding: 10px 9px; margin: 3px; margin-right: 10px; margin-left: 10px;  background: rgb(39, 39, 44); border-radius: 10%;" class="fa-solid fa-gun"></i>
+				<button onclick="SetStatistics()" style="margin-top: 16px;">
+					<i style="" class="fa-solid fa-gun"></i>
 					<p>Weaponry</p>
 				</button>
-				<button>
-					<i style="padding: 10px 9px; margin: 3px; margin-right: 10px; margin-left: 10px; background: rgb(39, 39, 44); border-radius: 10%;" class="fa-solid fa-helicopter"></i>
-					<p>Vehicles</p>
-				</button>
-				<!-- <button onclick="SwitchTeam()">
-					<i style="padding: 10px 9px; margin: 3px; margin-right: 10px; margin-left: 10px; background: rgb(39, 39, 44); border-radius: 10%;" class="fa-solid fa-helicopter"></i>
-					<p>Switch Team</p>
-				</button>
-				<button onclick="ModifyGold(GetCurrentTeam(), GetField(GetCurrentTeam(), 'gold') + 100)">
-					<i style="padding: 10px 9px; margin: 3px; margin-right: 10px; margin-left: 10px; background: rgb(39, 39, 44); border-radius: 10%;" class="fa-solid fa-helicopter"></i>
-					<p>Add Money</p>
-				</button>
-				<button>
-					<i style="padding: 10px 9px; margin: 3px; margin-right: 10px; margin-left: 10px; background: rgb(39, 39, 44); border-radius: 10%;" class="fa-solid fa-helicopter"></i>
-					<p>Vehicles</p>
-				</button> -->
 			</div>
 
 			<div class="Dashboard-BottomLeft">
@@ -54,33 +39,12 @@
 			</div>
 		</div>
 
-		<div class="Battleboard">
-			<iframe style="flex-grow: 1; border: none; margin: 0; padding: 0; position: fixed;"
-				id="inlineFrameExample"
-				title="Inline Frame Example"
-				src="https://www.openstreetmap.org/export/embed.html?bbox=-0.004017949104309083%2C51.47612752641776%2C0.00030577182769775396%2C51.478569861898606&amp;layer=mapnik">
+		<div class="BoardBackground">
+			<iframe style="width: 100%; height: 100%;"
+				id=""
+				src="Maps.html">
+				<!-- src="https://www.openstreetmap.org/export/embed.html?bbox=-0.004017949104309083%2C51.47612752641776%2C0.00030577182769775396%2C51.478569861898606&amp;layer=mapnik"> -->
 			</iframe>
-			<!-- <button style="margin-right: 50%; position: fixed;">Eagle Citadel</button>
-			<button style="margin-right: 40%; margin-bottom: 10%; position: fixed;">Eagle Citadel</button>
-			<button style="margin-right: 30%; margin-bottom: 15%; position: fixed;">Eagle Citadel</button> -->
 		</div>
-
-		<script>
-			function POST(body) {
-				const xhr = new XMLHttpRequest();
-				xhr.open("POST", "/Board");
-				xhr.setRequestHeader("Content-Type", "application/json; charset=UTF-8")
-
-				//const body = JSON.stringify({"Currency": currency});
-				xhr.onload = () => {
-					if (xhr.readyState == 4 && xhr.status == 201) {
-						console.log(JSON.parse(xhr.responseText));
-					} else {
-						console.log(`Error: ${xhr.status}`);
-					}
-				};
-				xhr.send(body);
-			}
-		</script>
 	</body>
 </html>

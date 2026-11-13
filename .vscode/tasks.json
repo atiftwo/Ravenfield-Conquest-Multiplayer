@@ -2,9 +2,15 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Run Server.py",
+			"label": "Run Main.py",
 			"type": "shell",
-			"command": "py Server.py --public",
+			"command": "wt -d ${workspaceFolder} py Main.py --public",
+			"group": "build"
+		},
+		{
+			"label": "Test TeamSystem.py",
+			"type": "shell",
+			"command": "py TeamSystem.py",
 			"group": "build"
 		}
 	]

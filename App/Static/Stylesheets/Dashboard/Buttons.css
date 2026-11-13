@@ -9,17 +9,20 @@
 
 	/* margin: 0 auto; */
 	margin-top: 10px;
-	width: 100%;
+	margin: 3px !important;
 
-	padding: 10px 0;
+	width: 100%;
+	border-radius: 10% ;
+
+	padding: 10px;
 
 	border: none;
-	border-radius: 3%;
 
 	transition: 200ms;
 	background: rgb(51, 51, 58);
 
-	box-shadow: 1cm black;
+	box-shadow: 1cm black !important; 
+	background: rgb(39, 39, 44) !important;
 }
 .Dashboard .Dashboard-Buttons button:hover {
 	background:  rgb(48, 48, 54);
@@ -36,3 +39,4 @@
 	display: inline;
 	float: left;	
 }
+

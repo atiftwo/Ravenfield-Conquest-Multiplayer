@@ -35,3 +35,23 @@
 	font-size: 1.2vw;
 	margin: 10px;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#currentTeamIndicator * {
+	display: inline-block;
+}
+.TotalBattalionsDisplay * {
+	display: inline-block;
+}

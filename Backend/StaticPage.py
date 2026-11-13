@@ -1,0 +1,52 @@
+from Server import flaskApp
+
+from flask import request, redirect, make_response
+
+
+@flaskApp.route("/")
+def RedirectToIndexPage():
+	return redirect("/App", 200)
+
+@flaskApp.route("/App")
+def FetchIndexPage():
+	return open("App/Index.html").read()
+
+@flaskApp.route("/<path:link>")
+def FetchFile(link):
+	return open("App/" + link).read()
+
+@flaskApp.get("/favicon.ico")
+def GetFavicon():
+	return "{\"Status\": 404}", 404
+
+@flaskApp.get("/Static/<path:link>")
+def GetStaticContent(link):
+	try:
+		if (str(link).endswith(".ttf")):
+			response = make_response(open("App/Static/" + link, 'r+b'))
+			response.content_type = "font/ttf"
+			return response
+		elif (str(link).endswith(".otf")):
+			response = make_response(open("App/Static/" + link, 'r+b'))
+			response.content_type = "font/otf"
+			return response
+
+		response = make_response(open("App/Static/" + link).read())
+		if (request.headers["Accept"].find("text/css") != -1):
+			response.content_type = "text/css"
+		elif (str(link).endswith(".js")):
+			response.content_type = "text/"
+	except:
+		return "{\"Status\": 404}", 404
+	return response
+
+# @flaskApp.route("/Board", methods = ["GET", "POST"])
+# def BoardFunction():
+# 	if request.method == "POST":
+# 		data = request.json
+# 		for item in data:
+# 			fields[item] = data[item]
+
+# 		return "{\"Status\": 201}", 201
+# 	elif request.method == "GET":
+# 		return
