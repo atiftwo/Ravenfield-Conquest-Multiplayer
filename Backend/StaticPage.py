@@ -1,19 +1,17 @@
-from Server import flaskApp
-
+from Backend.FlaskApp import flaskApp
 from flask import request, redirect, make_response
-
 
 @flaskApp.route("/")
 def RedirectToIndexPage():
 	return redirect("/App", 200)
 
 @flaskApp.route("/App")
-def FetchIndexPage():
+def GetIndexPage():
 	return open("App/Index.html").read()
 
-@flaskApp.route("/<path:link>")
-def FetchFile(link):
-	return open("App/" + link).read()
+@flaskApp.route("/Maps.html")
+def FetchFile():
+	return open("App/Maps.html").read()
 
 @flaskApp.get("/favicon.ico")
 def GetFavicon():

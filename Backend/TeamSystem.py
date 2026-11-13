@@ -21,7 +21,7 @@ class Map:
 
 	surroundingMaps = set([str])
 
-	cashProduction = 0
+	moneyProduction = 0
 	researchPointProduction = 0
 	mobile = True
 
@@ -29,7 +29,7 @@ class Map:
 		self.mapName = mapName
 		self.occupyingTeam = occupyingTeam
 		self.battalions = battalionsCount
-		self.cashProduction = cashProd
+		self.moneyProduction = cashProd
 		self.researchPointProduction = rpProd
 		self.surroundingMaps = surroundingMaps
 	
@@ -81,7 +81,7 @@ def EndTurn():
 	for mapName, mapType in mapList.items():
 		mapType.mobile = True
 		if(mapType.occupyingTeam == currentTurn):
-			currentTurn.money += mapType.cashProduction
+			currentTurn.money += mapType.moneyProduction
 			currentTurn.researchPoints += mapType.researchPointProduction
 	currentTurn = teamEagle if currentTurn == teamRaven else teamRaven
 

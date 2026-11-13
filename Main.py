@@ -1,4 +1,7 @@
-import Backend.Server
+from Backend.FlaskApp import flaskApp
 from sys import argv
 
-Backend.Server.Run(False if "--public" in argv else True)
+import Backend.StaticPage
+import Backend.TeamSystemInterface
+
+flaskApp.run(debug = (False if "--public" in argv else True), host = "0.0.0.0")

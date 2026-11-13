@@ -10,17 +10,13 @@ function GetGold() {
 			}
 		}
 	);
-	// response.json().then((data) => {
-	// 	print(data);
-	// });
+	response.json().then((data) => {
+		print(data);
+	});
 }
 
-// setInterval(() => {
-// 	document.querySelector("#gold").innerHTML = GetGold();
-// }, 1000);
-
 function SetGold() {
-	const response = fetch("GetStatistics",
+	const response = fetch("SetStatistics",
 		{
 			method: "POST",
 			body: JSON.stringify({
@@ -32,7 +28,7 @@ function SetGold() {
 			}
 		}
 	)
-	// response.json().then((data) => {
-	// 	print(data);
-	// });
+	response.json().then((data) => {
+		print(data);
+	});
 }
