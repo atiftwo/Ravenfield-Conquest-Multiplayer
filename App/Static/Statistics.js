@@ -1,34 +1,34 @@
-function GetGold() {
-	const response = fetch("GetStatistics",
-		{
-			method: "POST",
-			body: JSON.stringify({
-				fieldToGet: "gold"
-			}),
-			headers: {
-				"Content-type": "application/json; charset=UTF-8"
-			}
-		}
-	);
-	response.json().then((data) => {
-		print(data);
-	});
-}
+// function GetGold() {
+// 	const response = fetch("RetrieveStatistics",
+// 		{
+// 			method: "POST",
+// 			body: JSON.stringify({
+// 				fieldToGet: "gold"
+// 			}),
+// 			headers: {
+// 				"Content-type": "application/json; charset=UTF-8"
+// 			}
+// 		}
+// 	);
+// 	response.json().then((data) => {
+// 		print(data);
+// 	});
+// }
 
-function SetGold() {
-	const response = fetch("SetStatistics",
+function UpdateStatistics() {
+	const response = fetch("RetrieveStatistics",
 		{
 			method: "POST",
 			body: JSON.stringify({
-				fieldToGet: "gold",
-				value: 200
+				field: "money",
+				team: "eagle",
 			}),
 			headers: {
 				"Content-type": "application/json; charset=UTF-8"
 			}
 		}
 	)
-	response.json().then((data) => {
+	response.json.then((data) => {
 		print(data);
 	});
 }
