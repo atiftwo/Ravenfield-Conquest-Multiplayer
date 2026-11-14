@@ -2,7 +2,7 @@ class Team:
 	displayName = "N/A"
 	teamColour = 0xffffff
 
-	money = 200
+	money = 250
 	researchPoints = 10
 	upgradeList = {}
 
@@ -86,6 +86,7 @@ def MakeMove(battalionsToMove : int, fromMap : Map, toMap : Map):
 turnsMade = 0
 def EndTurn():
 	global currentTeam
+	global turnsMade
 	for mapName, mapType in mapList.items():
 		mapType.mobile = True
 		if(mapType.occupyingTeam == currentTeam):

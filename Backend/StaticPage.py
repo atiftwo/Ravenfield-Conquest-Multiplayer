@@ -9,9 +9,9 @@ def RedirectToIndexPage():
 def GetIndexPage():
 	return open("App/Index.html").read()
 
-@flaskApp.route("/Maps.html")
+@flaskApp.route("/Battleboard.html")
 def FetchFile():
-	return open("App/Maps.html").read()
+	return open("App/Battleboard.html").read()
 
 @flaskApp.get("/favicon.ico")
 def GetFavicon():

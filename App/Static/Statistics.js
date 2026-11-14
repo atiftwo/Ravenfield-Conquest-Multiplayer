@@ -39,7 +39,6 @@ async function UpdateStatistics() {
 	document.querySelector("#money").innerHTML = '$' + result["money"]
 	document.querySelector("#researchPoints").innerHTML = result["researchPoints"]
 	document.querySelector("#totalBattalions").innerHTML = result["battalionsCount"] + "/15"
-
 }
 
 async function MoveBattalion(from, to, units) {
@@ -58,4 +57,20 @@ async function MoveBattalion(from, to, units) {
 	)
 	const result = await response.json()
 	
+}
+
+function EndTurn() {
+	const response = fetch("EndTurn",
+		{
+			method: "POST",
+			body: JSON.stringify({"team": thisTeam}),
+			headers: {
+				"Content-type": "Application/json; charset=UTF-8",
+				"Get-Current-Team-Statistics": true,
+				"Get-General-Statistics": true
+			}
+		}
+	);
+	// const result = response.json();
+	UpdateStatistics();
 }

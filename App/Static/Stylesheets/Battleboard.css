@@ -1,0 +1,43 @@
+.Map {
+	position: absolute;
+
+	left: calc(50% - 50px);
+	top: calc(50% - 50px);
+
+	width: 100px;
+	height: 100px;
+
+	/* display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center; */
+}
+.Map .Key {
+	margin: auto;
+
+	width: 80%;
+	height: 80%;
+	border-radius: 100%;
+
+	background-color: brown;
+}
+.Map p {
+	text-align: center;
+}
+.Map div {
+	margin: auto;
+
+	width: 100%;
+	height: 10%;
+
+	background-color: rgb(146, 146, 146);
+}
+.Map div .Unit {
+	margin: auto;
+
+	width: 10%;
+	height: 10%;
+	border-radius: 100%;
+
+	background-color: brown;
+}

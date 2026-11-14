@@ -2,6 +2,11 @@ from Backend.FlaskApp import flaskApp
 from flask import request, make_response
 import Backend.TeamSystemVariables as TeamSystemVariables
 
+@flaskApp.post("/EndTurn")
+def EndTurn():
+	TeamSystemVariables.EndTurn()
+	return RetrieveStatistics()
+
 @flaskApp.post("/RetrieveStatistics")
 def RetrieveStatistics():
 	data : dict = {}
@@ -24,4 +29,4 @@ def RetrieveStatistics():
 def MoveBattalion():
 	data : dict = request.json
 	TeamSystemVariables.MakeMove(data["units"], TeamSystemVariables.mapList[data["from"]], TeamSystemVariables.mapList[data["to"]])
-	return "", 200
+	return "{}", 200
