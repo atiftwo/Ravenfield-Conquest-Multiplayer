@@ -40,50 +40,58 @@ class Map:
 		return False
 
 mapList = {
-	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 200, 0, {"rafts", "tunnel"}),
-	"rafts": Map("rafts", none, 0, 0, 0, {"eagleCitadel", "temple"}),
-	"tunnel": Map("tunnel", none, 0, 0, 0, {"eagleCitadel", "desert"}),
-	"temple": Map("temple", none, 0, 0, 0, {"airfield", "rafts"}),
-	"desert": Map("desert", none, 0, 0, 0, {"river", "tunnel"}),
-	"airfield": Map("airfield", none, 0, 0, 0, {"ravenCitadel", "temple"}),
-	"river": Map("river", none, 0, 0, 0, {"ravenCitadel", "desert"}),
-	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 0, 0, {"river", "airfield"})
+	# (mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps):
+	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 200, 4, {"rafts", "tunnel"}),
+	"rafts": Map("rafts", none, 0, 100, 0, {"eagleCitadel", "temple"}),
+	"tunnel": Map("tunnel", none, 0, 100, 0, {"eagleCitadel", "desert"}),
+	"temple": Map("temple", none, 0, 200, 3, {"airfield", "rafts"}),
+	"desert": Map("desert", none, 0, 200, 3, {"river", "tunnel"}),
+	"airfield": Map("airfield", none, 0, 200, 3, {"ravenCitadel", "temple"}),
+	"river": Map("river", none, 0, 100, 0, {"ravenCitadel", "desert"}),
+	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, {"river", "airfield"})
 }
 
-currentTurn = teamEagle
-turnsMade = 0
+currentTeam = teamEagle
 currentTime = "Day"
 dayCounter = 0
+
+def GetTeamBattalionsCount(team : Team):
+	overallCount = 0
+	for item, mapType in mapList.items():
+		if mapType.occupyingTeam == team:
+			overallCount += mapType.battalions
+	return overallCount
 
 def MakeMove(battalionsToMove : int, fromMap : Map, toMap : Map):
 	if (not toMap.mobile):
 		return 1
-	if (fromMap.occupyingTeam != currentTurn):
+	if (fromMap.occupyingTeam != currentTeam):
 		return 1
 	if not toMap.IsASurroundingMap(fromMap.mapName):
 		return 1
 	if (fromMap.battalions < battalionsToMove):
 		return 1
 
-	if (toMap.occupyingTeam != currentTurn and toMap.occupyingTeam != none):
+	if (toMap.occupyingTeam != currentTeam and toMap.occupyingTeam != none):
 		if input("Battle time; is it a win? ").lower() == "yes":
 			toMap.battalions = 0
 		else:
 			fromMap.battalions -= battalionsToMove
 			return 0
 	fromMap.battalions -= battalionsToMove
-	toMap.occupyingTeam = currentTurn
+	toMap.occupyingTeam = currentTeam
 	toMap.battalions += battalionsToMove
 	toMap.mobile = False
 
+turnsMade = 0
 def EndTurn():
-	global currentTurn
+	global currentTeam
 	for mapName, mapType in mapList.items():
 		mapType.mobile = True
-		if(mapType.occupyingTeam == currentTurn):
-			currentTurn.money += mapType.moneyProduction
-			currentTurn.researchPoints += mapType.researchPointProduction
-	currentTurn = teamEagle if currentTurn == teamRaven else teamRaven
+		if(mapType.occupyingTeam == currentTeam):
+			currentTeam.money += mapType.moneyProduction
+			currentTeam.researchPoints += mapType.researchPointProduction
+	currentTeam = teamEagle if currentTeam == teamRaven else teamRaven
 
 	if (turnsMade == 0):
 		return
@@ -92,4 +100,4 @@ def EndTurn():
 
 	if (currentTime == "Night"):
 		dayCounter += 1
-	currentTime = "Night" if currentTime == "Afternoon" else ("Afternoon" if currentTurn == "Day" else "Day")
+	currentTime = "Night" if currentTime == "Afternoon" else ("Afternoon" if currentTeam == "Day" else "Day")

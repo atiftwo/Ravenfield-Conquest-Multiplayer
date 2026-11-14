@@ -5,7 +5,10 @@
 			"label": "Run Main.py",
 			"type": "shell",
 			"command": "wt -d ${workspaceFolder} py Main.py --public",
-			"group": "build"
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
 		},
 		{
 			"label": "Test TeamSystem.py",

@@ -1,0 +1,14 @@
+html, body {
+	margin:0px;
+	height:100%;
+}
+
+.Battleboard iframe {
+	border: none;
+	width: 80%;
+	overflow: hidden;
+}
+
+.Invisible {
+	display: none;
+}

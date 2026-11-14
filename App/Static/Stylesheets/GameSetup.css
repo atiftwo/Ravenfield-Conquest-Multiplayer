@@ -1,0 +1,30 @@
+.GameSetup {
+	position: absolute;
+	top: calc(50% - 100px);
+	left: calc(50% - 200px);
+
+	width: 400px;
+	height: 200px;
+	border-radius: 10px;
+
+	background-color: black;
+}
+.DimmerBox {
+	position: absolute;
+
+	width: 100%;
+	height: 100%;
+
+	background-color: rgba(0, 0, 0, 0.801);
+} 
+.GameSetup {
+	position: absolute;
+	top: calc(50% - 100px);
+	left: calc(50% - 200px);
+
+	width: 400px;
+	height: 200px;
+	border-radius: 10px;
+
+	background-color: black;
+}
