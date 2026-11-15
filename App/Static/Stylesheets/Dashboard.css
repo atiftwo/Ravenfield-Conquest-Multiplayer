@@ -4,12 +4,30 @@
 	height: 100%;
 	width: 20%;
 
-	background-color: rgb(183, 0, 255);
+	background-color: rgb(31, 31, 36);
+	box-shadow: 2.25px 2.25px 8px black;
 }
 
 .Dashboard h3 {
-	display: inline;
+	display: inline-block;
+
+	width: 100%;
+
+	font-family: RobotoMono;
+	font-size: 2vw;
+	text-align: center;
+
+	padding-bottom: 10%;
+	border-bottom: 0.1rem solid rgb(78, 78, 88);
 }
 .Dashboard h3 p {
 	display: inline;
+
+	width: 100%;
+
+	font-family: RobotoMono;
+	color:rgb(64, 64, 233);
+	font-size: 2vw;
+
+	text-decoration: underline solid rgb(133, 133, 218) 0.2vmax;
 }

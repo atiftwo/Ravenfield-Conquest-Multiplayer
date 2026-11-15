@@ -1,38 +1,36 @@
 from Backend.FlaskApp import flaskApp
 from flask import request, make_response
-import Backend.TeamSystem.Variables as Variables
+import Backend.TeamSystem.GameFunctions as GameFunctions
 
 @flaskApp.post("/EndTurn")
 def EndTurn():
-	Variables.EndTurn(request.json["team"])
+	GameFunctions.EndTurn(request.json["team"])
 	return f"{{\"status\": 200}}", 200
 
 @flaskApp.post("/RetrieveStatistics")
 def RetrieveStatistics():
-	data : dict = {}
-	if ("Get-Team-Statistics" in request.headers):
-		team = Variables.teamEagle if request.json["team"] == "eagle" else Variables.teamRaven
-		data.update({
-			"money": team.money,
-			"researchPoints": team.researchPoints,
-			"totalBattalions": Variables.GetTeamBattalionsCount(team),
-			"maxBattalions": Variables.maxBattalions
-		})
-		print(f"Team Money: {team.money}\nData: {data["money"]}")
-	if ("Get-General-Statistics" in request.headers):
-		data.update({
-			"time": Variables.currentTime,
-			"day": Variables.dayCounter,
-			"currentTeam": Variables.teamInTurn.name
-		})
+	team = GameFunctions.GameSettings.teamEagle if request.json["team"] == "eagle" else GameFunctions.GameSettings.teamRaven
+	data = {
+		"money": team.money,
+		"researchPoints": team.researchPoints,
+		"totalBattalions": GameFunctions.GetTeamBattalionsCount(team),
+		"maxBattalions": GameFunctions.GameSettings.maxBattalions,
+		"time": GameFunctions.GameSettings.currentTime,
+		"day": GameFunctions.GameSettings.dayCounter,
+		"currentTeam": GameFunctions.GameSettings.teamInTurn.name
+	}
 	return data, 200
 
 @flaskApp.post("/MoveBattalion")
 def MoveBattalion():
 	data : dict = request.json
-	state = Variables.MakeMove(data["units"], Variables.mapList[data["from"]], Variables.mapList[data["to"]])
+	state = GameFunctions.MakeMove(data["units"], GameFunctions.GameSettings.mapList[data["from"]], GameFunctions.GameSettings.mapList[data["to"]])
 	return f"{{\"status\": 200}}", 200
 
 @flaskApp.post("/GetCurrentTeam")
 def GetCurrentTeam():
-	return f"{{\"team\": \"{Variables.teamInTurn.name}\"}}", 200
+	return f"{{\"team\": \"{GameFunctions.GameSettings.teamInTurn.name}\"}}", 200
+
+@flaskApp.get("/GetBattleboardState")
+def GetBattleboardState():
+	return GameFunctions.GameSettings.mapList

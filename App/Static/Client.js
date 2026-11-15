@@ -46,8 +46,10 @@ async function IsItMyTurn() {
 	if (result["team"] == thisTeam) {
 		turnIndicator.innerHTML = (result["team"] == "eagle") ? "Eagle's turn" : "Raven's turn";
 		endTurnButton.style.display = "block";
-	} else
+	} else {
+		turnIndicator.innerHTML = (result["team"] == "eagle") ? "Eagle's turn" : "Raven's turn";
 		endTurnButton.style.display = "none";
+	}
 }
 setInterval(IsItMyTurn, 2000)
 
