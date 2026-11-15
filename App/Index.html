@@ -4,26 +4,33 @@
 	<link rel="stylesheet" href="Static/Stylesheets/General.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/Dashboard.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/GameSetup.css"></link>
-	<script src="Static/Statistics.js"></script>
 </head>
 <body>
 	<div class="DimmerBox">
-		<div onclick="SetTeam('eagle')" class="GameSetup">
-			Hello
+		<div class="GameSetup">
+			<span>
+				<button onclick="InitClientSettings('eagle')">Team Eagle</button>
+				<button onclick="InitClientSettings('raven')">Team Raven</button>
+			</span>
 		</div>
 	</div>
 
 	<div class="Dashboard">
-		<h3><p>Eagle's</p> turn</h3>
+		<h3>Team <p id="thisTeam">Eagle</p></h3>
 
 		<h5>Money: <p id="money">200</p></h5>
 		<h5>Research: <p id="researchPoints">5</p></h5>
 		<h5>Battalions: <p id="totalBattalions">3/15</p></h5>
 
 		<div class="Footer">
-			<button onclick="EndTurn()">End Turn</button>
+			<button id="endTurnBtn" onclick="EndTurn()">End Turn</button>
+			<h5 id="turnIndicator">Eagle's turn</h5>
+	
+			<h5 id="timeIndicator">Night</h5>
+			<h5 id="dayCounter">Day 1</h5>
 		</div>
 	</div>
 	<div class="Battleboard"><iframe src="Battleboard.html"></iframe></div>
+	<script src="Static/Client.js" defer></script>
 </body>
 </html>
