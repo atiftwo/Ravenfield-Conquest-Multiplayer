@@ -1,6 +1,7 @@
 from Backend.FlaskApp import flaskApp
 from flask import request, make_response
 import Backend.TeamSystem.GameFunctions as GameFunctions
+import Backend.TeamSystem.GameSettings as GameSettings
 
 @flaskApp.post("/EndTurn")
 def EndTurn():
@@ -24,13 +25,13 @@ def RetrieveStatistics():
 @flaskApp.post("/MoveBattalion")
 def MoveBattalion():
 	data : dict = request.json
-	state = GameFunctions.MakeMove(data["units"], GameFunctions.GameSettings.mapList[data["from"]], GameFunctions.GameSettings.mapList[data["to"]])
-	return f"{{\"status\": 200}}", 200
+	
+	return GameFunctions.MakeMove(
+		data["units"],
+		GameFunctions.GameSettings.mapList[data["from"]],
+		GameFunctions.GameSettings.mapList[data["to"]]
+	)
 
 @flaskApp.post("/GetCurrentTeam")
 def GetCurrentTeam():
 	return f"{{\"team\": \"{GameFunctions.GameSettings.teamInTurn.name}\"}}", 200
-
-@flaskApp.get("/GetBattleboardState")
-def GetBattleboardState():
-	return GameFunctions.GameSettings.mapList

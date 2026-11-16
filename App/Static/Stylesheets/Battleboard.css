@@ -1,5 +1,11 @@
 body {
-	background: linear-gradient(to right, rgb(35, 35, 43), rgb(45, 45, 53));
+	width: 100%;
+	height: 100%;
+
+	background-image: radial-gradient(rgb(45, 45, 53) 2px, transparent 2px);
+	background-size: 11px 11px;
+	background-color: rgb(35, 35, 43);
+	/* background: linear-gradient(to right, rgb(35, 35, 43), rgb(45, 45, 53)); */
 }
 
 .Map {
@@ -34,6 +40,11 @@ body {
 	transition: 0.1s;
 	background: rgb(58, 19, 19)
 }
+
+.Elevated {
+	transform: translate(0px, -20px);
+}
+
 .Map p {
 	text-align: center;
 	letter-spacing: 20%;
@@ -56,4 +67,25 @@ body {
 	border-radius: 100%;
 
 	background-color: brown;
+}
+
+#moveButton {
+	display: none;
+	position: fixed;
+	float: right;
+
+	right: 1.5%;
+	bottom: 1.5%;
+
+	padding: 20px 60px;
+	transform: skewX(-6deg);
+
+	text-align: right;
+	font-size: 1.8vw;
+	letter-spacing: 15%;
+	text-transform: uppercase;
+
+	background-color: rgb(48, 48, 65);
+	box-shadow: 3px 3px rgb(65, 65, 150);
+	border: none;
 }

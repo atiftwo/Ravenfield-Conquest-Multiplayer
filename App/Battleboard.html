@@ -3,11 +3,41 @@
 <head>
 	<link rel="stylesheet" href="Static/Stylesheets/Battleboard.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/General.css"></link>
+	<script src="Static/Battleboard.js" defer></script>
 </head>
 <body>
-	<div style="left: calc(25% - 50px); top: calc(25% - 50px);" class="Map">
+	<button onclick="MakeMove()" id="moveButton">Move</button>
+	<div onclick="ChooseMove(0, 'eagleCitadel')" style="left: calc(15% - 50px); top: calc(50% - 50px);" class="Map">
 		<div class="Key">2</div>
 		<p>Eagle Citadel</p>
+	</div>
+	<div onclick="ChooseMove(1, 'rafts')" style="left: calc(25% - 50px); top: calc(25% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Rafts</p>
+	</div>
+	<div onclick="ChooseMove(2, 'tunnel')" style="left: calc(25% - 50px); top: calc(75% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Tunnel</p>
+	</div>
+	<div onclick="ChooseMove(3, 'desert')" style="left: calc(50% - 50px); top: calc(30% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Desert</p>
+	</div>
+	<div onclick="ChooseMove(4, 'archipelago')" style="left: calc(50% - 50px); top: calc(70% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Archipelago</p>
+	</div>
+	<div onclick="ChooseMove(5, 'desertHill')" style="left: calc(75% - 50px); top: calc(25% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Desert Hill</p>
+	</div>
+	<div onclick="ChooseMove(6, 'twinIslands')" style="left: calc(75% - 50px); top: calc(75% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Twin Islands</p>
+	</div>
+	<div onclick="ChooseMove(7, 'ravenCitadel')" style="left: calc(85% - 50px); top: calc(50% - 50px);" class="Map">
+		<div class="Key">2</div>
+		<p>Raven Citadel</p>
 	</div>
 </body>
 </html>

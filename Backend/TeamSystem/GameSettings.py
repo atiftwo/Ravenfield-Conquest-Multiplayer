@@ -56,3 +56,6 @@ mapList = {
 	"river": Map("river", None, 0, 100, 0, {"ravenCitadel", "desert"}),
 	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, {"river", "airfield"})
 }
+
+while True:
+	print(mapList["rafts"].__dict__)

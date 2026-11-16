@@ -1,6 +1,6 @@
 @font-face {
-	font-family: RobotoMono;
-	src: url("../../Fonts/RobotoMono/RobotoMono-Regular.ttf");
+	font-family: "RobotoMono";
+	src: url("../Fonts/RobotoMono/RobotoMono-Regular.ttf");
 }
 @font-face {
 	font-family: "OpenSans";
@@ -18,7 +18,7 @@ html, body {
 	width: 100%;
 	height: 100%;
 
-	/* overflow: hidden; */
+	overflow: hidden;
 }
 
 .Battleboard {

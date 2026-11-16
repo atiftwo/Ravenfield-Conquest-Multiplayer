@@ -19,7 +19,13 @@ timeIndicator = document.querySelector("#timeIndicator");
 dayCounter = document.querySelector("#dayCounter");
 
 // Global variables and settings
-thisTeam = "eagle"
+thisTeam = "eagle";
+
+document.domain = "127.0.0.1";
+document.querySelector(".Battleboard").children[0].domain = "127.0.0.1";
+// document.querySelector(".Battleboard").children[0].onload = function() {
+// 	document.querySelector(".Battleboard").children[0].contentDocument.body.prepend("Battleboard.html");
+// };
 
 function InitClientSettings(teamName) {
 	thisTeam = teamName;
@@ -51,7 +57,7 @@ async function IsItMyTurn() {
 		endTurnButton.style.display = "none";
 	}
 }
-setInterval(IsItMyTurn, 2000)
+// setInterval(IsItMyTurn, 2000);
 
 function EndTurn() {
 	const response = fetch("EndTurn",
@@ -67,12 +73,6 @@ function EndTurn() {
 
 	endTurnButton.style.display = "none";
 }
-
-
-
-
-
-
 
 async function UpdateTeamStatistics() {
 	const response = await fetch("RetrieveStatistics",
