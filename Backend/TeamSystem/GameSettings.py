@@ -31,6 +31,11 @@ class Map:
 			if item == map:
 				return True
 		return False
+	
+	def AsDict(self):
+		d = self.__dict__
+		d["occupyingTeam"] = d["occupyingTeam"].__str__()
+		return d
 
 # Base settings
 teamEagle = Team("eagle")
@@ -56,6 +61,3 @@ mapList = {
 	"river": Map("river", None, 0, 100, 0, {"ravenCitadel", "desert"}),
 	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, {"river", "airfield"})
 }
-
-while True:
-	print(mapList["rafts"].__dict__)

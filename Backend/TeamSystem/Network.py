@@ -24,14 +24,8 @@ def RetrieveStatistics():
 
 @flaskApp.post("/MoveBattalion")
 def MoveBattalion():
-	data : dict = request.json
-	
-	return GameFunctions.MakeMove(
-		data["units"],
-		GameFunctions.GameSettings.mapList[data["from"]],
-		GameFunctions.GameSettings.mapList[data["to"]]
-	)
+	fromMapName = request.json["from"]
+	toMapName = request.json["to"]
+	battalionsToMove = request.json["units"]
 
-@flaskApp.post("/GetCurrentTeam")
-def GetCurrentTeam():
-	return f"{{\"team\": \"{GameFunctions.GameSettings.teamInTurn.name}\"}}", 200
+	
