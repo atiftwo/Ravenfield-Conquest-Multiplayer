@@ -1,5 +1,3 @@
-thisTeam = "eagle";
-
 allMapsInBoard = document.querySelectorAll(".Map");
 moveButton = document.querySelector("#moveButton");
 
@@ -15,70 +13,69 @@ mapTable = {
 	"ravenCitadel": ["ravenCitadel", "raven", 2, {"twinIslands": 1, "desertHill": 1}]
 }
 
-fromMapIndex = -1;
-fromMapName = "";
-battalionsToMove = 0;
+fromMap = {name: "", index: -1, battalionsToMove: 0};
+toMap = {name: "", index: -1};
 
-toMapIndex = -1;
-toMapName = "";
+function Reset(map) {
+	allMapsInBoard[map["index"]].children[0].classList.remove("Elevated");
+	map["index"] = -1;
+	map["name"] = "";
+}
+
 function ChooseMove(index, name) {
-	console.log(`thisTeam: ${thisTeam}\nfromMapIndex: ${fromMapIndex}\ntoMapIndex: ${toMapIndex}\nindex: ${index}\ntoMapName: ${toMapName}\nfromMapName: ${fromMapName}`);
-	if (fromMapIndex == -1 && mapTable[name][1] == thisTeam) {
-		fromMapIndex = index;
-		fromMapName = name;
-		allMapsInBoard[fromMapIndex].children[0].classList.add("Elevated");
-		battalionsToMove = 1;
-		moveButton.innerHTML = `Move (${battalionsToMove})`;
-	} else if (fromMapIndex == index) {
-		if (battalionsToMove < mapTable[fromMapName][2]) {
-			battalionsToMove += 1;
-			moveButton.innerHTML = `Move (${battalionsToMove})`;
+	console.log(`thisTeam: ${window.parent.thisTeam}\nfromMap["index"]: ${fromMap["index"]}\ntoMap["index"]: ${toMap["index"]}\nindex: ${index}\ntoMap["name"]: ${toMap["name"]}\nfromMap["name"]: ${fromMap["name"]}`);
+
+	function Set(map) {
+		map["index"] = index;
+		map["name"] = name;
+		allMapsInBoard[map["index"]].children[0].classList.add("Elevated");
+	}
+	
+	if (fromMap["index"] == -1) {
+		if (mapTable[name][1] != window.parent.thisTeam)
+			return;
+		Set(fromMap);
+		fromMap["battalionsToMove"] = 1;
+		moveButton.innerHTML = "Move (1)";
+	}
+	else if (fromMap["index"] == index) {
+		if (fromMap["battalionsToMove"] < mapTable[fromMap["name"]][2]) {
+			fromMap["battalionsToMove"] += 1;
+			moveButton.innerHTML = `Move (${fromMap["battalionsToMove"]})`;
 			return;
 		}
-
-		battalionsToMove = 0;
-		allMapsInBoard[fromMapIndex].children[0].classList.remove("Elevated");
-		fromMapIndex = -1;
-		fromMapName = "";
-		if (toMapIndex != -1) {
+		Reset(fromMap);
+		fromMap["battalionsToMove"] = 0;
+		if (toMap["index"] != -1) {
 			moveButton.style.display = "none";
-			allMapsInBoard[toMapIndex].children[0].classList.remove("Elevated");
-			toMapIndex = -1;
-			toMapName = "";
+			Reset(toMap);
 		}
-	} else if (toMapIndex == -1 && name in mapTable[name][3]) {
-		toMapIndex = index;
-		toMapName = name;
-		allMapsInBoard[toMapIndex].children[0].classList.add("Elevated");
+	} else if (toMap["index"] == -1 && name in mapTable[fromMap["name"]][3]) {
+		Set(toMap);
 		moveButton.style.display = "block";
-	} else if (toMapIndex == index) {
+	} else if (toMap["index"] == index) {
 		moveButton.style.display = "none";
-		allMapsInBoard[toMapIndex].children[0].classList.remove("Elevated");
-		toMapIndex = -1;
-		toMapName = "";
-	} else if (name in mapTable[fromMapName][3]) {
-		allMapsInBoard[toMapIndex].children[0].classList.remove("Elevated");
-		toMapIndex = index;
-		toMapName = name;
-		allMapsInBoard[toMapIndex].children[0].classList.add("Elevated");
+		Reset(toMap);
+	} else if (name in mapTable[fromMap["name"]][3]) {
+		Reset(toMap);
+		Set(toMap);
 	}
 }
+
+
 
 async function MakeMove() {
 	const result = (await fetch("MoveBattalion", {
 		method:"POST",
 		headers: {"Content-type": "Application/json; charset=UTF-8"},
-		body: JSON.stringify({"from": fromMapName, "to": toMapName, "units": battalionsToMove})
+		body: JSON.stringify({"from": fromMap["name"], "to": toMap["name"], "units": fromMap["battalionsToMove"]})
 	})).json();
 
+
+
 	moveButton.style.display = "none";
-	fromMapIndex = -1;
-	fromMapName = "";
-	battalionsToMove = 0;
-
-	toMapIndex = -1;
-	toMapName = "";
-
-	
+	fromMap["battalionsToMove"] = 0;
+	Reset(fromMap);
+	Reset(toMap);
 }
 

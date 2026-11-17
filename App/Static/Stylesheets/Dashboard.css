@@ -31,3 +31,50 @@
 
 	text-decoration: underline solid rgb(133, 133, 218) 0.2vmax;
 }
+
+.Dashboard h5 {
+	font-size: 1.1vw;
+	margin: 1% 8%;
+	border-bottom: 0.1rem solid rgb(78, 78, 88);
+}
+.Dashboard h5 p {
+	font-size: 1.3vw;
+}
+
+.Dashboard .Footer {
+	position: absolute;
+	width: inherit;
+	bottom: 0;
+}
+.Dashboard .Footer h5 {
+	font-size: 0.85vw;
+	text-transform: uppercase;
+	letter-spacing: 20%;
+	margin: 3% 3%;
+	border-bottom: none;
+}
+.Dashboard .Footer button {
+	text-transform: uppercase;
+	letter-spacing: 20%;
+
+	padding: 5%;
+	width: 70%;
+	margin: 7% 15%;
+	transform: skewX(-6deg);
+
+	border: none;
+	background: radial-gradient(ellipse at bottom, rgba(126, 126, 238, 0.253), rgba(64, 64, 233, 0.418));
+}
+.Dashboard .Footer button :hover {
+	background: rgb(64, 64, 233);
+}
+.Dashboard .Footer .TeamColorband {
+	/* background: radial-gradient(ellipse at bottom, rgb(238, 126, 126), rgb(233, 64, 64)); */
+	background: radial-gradient(ellipse at bottom, rgb(126, 126, 238), rgb(64, 64, 233));
+
+	display: block;
+	/* margin-left: -0.8vw; */
+
+	width: 100%;
+	height: 5vw;
+}
