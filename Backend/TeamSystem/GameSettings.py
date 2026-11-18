@@ -18,13 +18,16 @@ class Map:
 	researchPointProduction = 0
 	battalionsMobile = 3
 
-	def __init__(self, mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps):
+	isEngagementMap = False
+
+	def __init__(self, mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps, engagementMap):
 		self.mapName = mapName
 		self.occupyingTeam = occupyingTeam
 		self.battalions = battalionsCount
 		self.moneyProduction = cashProd
 		self.researchPointProduction = rpProd
 		self.surroundingMaps = surroundingMaps
+		self.isEngagementMap = engagementMap
 	
 	def IsASurroundingMap(self, map):
 		for item in self.surroundingMaps:
@@ -33,8 +36,9 @@ class Map:
 		return False
 	
 	def AsDict(self):
-		d = self.__dict__
-		d["occupyingTeam"] = d["occupyingTeam"].__str__()
+		d = dict()
+		d.update(self.__dict__)
+		d["occupyingTeam"] = "none" if (d["occupyingTeam"] == None ) else d["occupyingTeam"].name
 		return d
 
 # Base settings
@@ -52,12 +56,12 @@ turnsMade = 0
 
 mapList = {
 	# (mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps):
-	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 200, 4, {"rafts", "tunnel"}),
-	"rafts": Map("rafts", None, 0, 100, 0, {"eagleCitadel", "temple"}),
-	"tunnel": Map("tunnel", None, 0, 100, 0, {"eagleCitadel", "desert"}),
-	"temple": Map("temple", None, 0, 200, 3, {"airfield", "rafts"}),
-	"desert": Map("desert", None, 0, 200, 3, {"river", "tunnel"}),
-	"airfield": Map("airfield", None, 0, 200, 3, {"ravenCitadel", "temple"}),
-	"river": Map("river", None, 0, 100, 0, {"ravenCitadel", "desert"}),
-	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, {"river", "airfield"})
+	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 200, 4, ["rafts", "tunnel"], False),
+	"rafts": Map("rafts", None, 0, 100, 0, ["eagleCitadel", "desert"], True),
+	"tunnel": Map("tunnel", None, 0, 100, 0, ["eagleCitadel", "archipelago"], True),
+	"desert": Map("desert", None, 0, 200, 3, ["desertHill", "rafts"], False),
+	"archipelago": Map("archipelago", None, 0, 200, 3, ["twinIslands", "tunnel"], False),
+	"desertHill": Map("desertHill", None, 0, 200, 3, ["ravenCitadel", "desert"], True),
+	"twinIslands": Map("twinIslands", None, 0, 100, 0, ["ravenCitadel", "archipelago"], True),
+	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, ["twinIslands", "desertHill"], False)
 }
