@@ -28,6 +28,7 @@ function SetBoardMapState(map, occupiant, unitCount) {
 	}
 	elem.innerHTML = unitCount;
 }
+
 async function SyncMapTableFully() {
 	const result = await (await fetch("GetMapState", {
 		method:"GET",
@@ -54,7 +55,7 @@ function Reset(map) {
 }
 
 function ChooseMove(index, name) {
-	// console.log(`thisTeam: ${window.parent.thisTeam}\nfromMap["index"]: ${fromMap["index"]}\ntoMap["index"]: ${toMap["index"]}\nindex: ${index}\ntoMap["name"]: ${toMap["name"]}\nfromMap["name"]: ${fromMap["name"]}`);
+	// console.log(`thisTeam: ${thisTeam}\nfromMap["index"]: ${fromMap["index"]}\ntoMap["index"]: ${toMap["index"]}\nindex: ${index}\ntoMap["name"]: ${toMap["name"]}\nfromMap["name"]: ${fromMap["name"]}`);
 
 	function Set(map) {
 		map["index"] = index;
@@ -63,7 +64,7 @@ function ChooseMove(index, name) {
 	}
 	
 	if (fromMap["index"] == -1) {
-		if (mapTable[name][1] != window.parent.thisTeam)
+		if (mapTable[name][1] != thisTeam)
 			return;
 		Set(fromMap);
 		fromMap["battalionsToMove"] = 1;
@@ -108,8 +109,8 @@ async function MakeMove() {
 			headers: {"Content-type": "Application/json; charset=UTF-8"},
 			body: JSON.stringify({"from": fromMap["name"], "to": toMap["name"], "units": fromMap["battalionsToMove"]})
 		})
-		SetBoardMapState(fromMap["name"], window.parent.thisTeam, mapTable[fromMap["name"]][2] - fromMap["battalionsToMove"]);
-		SetBoardMapState(toMap["name"], window.parent.thisTeam, fromMap["battalionsToMove"]);
+		SetBoardMapState(fromMap["name"], thisTeam, mapTable[fromMap["name"]][2] - fromMap["battalionsToMove"]);
+		SetBoardMapState(toMap["name"], thisTeam, fromMap["battalionsToMove"]);
 		break;
 
 		case 2:
@@ -118,11 +119,11 @@ async function MakeMove() {
 		changed = false;
 		winState = false;
 		function SetBattleWinnerEagle() {
-			winState = (window.parent.thisTeam == "eagle") ? true : false;
+			winState = (thisTeam == "eagle") ? true : false;
 			changed = true;
 		}
 		function SetBattleWinnerRaven() {
-			winState = (window.parent.thisTeam == "raven") ? true : false;
+			winState = (thisTeam == "raven") ? true : false;
 			changed = true;
 		}
 
@@ -140,7 +141,7 @@ async function MakeMove() {
 
 		SetBoardMapState(fromMap["name"], mapTable[fromMap["name"]][2] - fromMap["battalionsToMove"]);
 		if (winState)
-			SetBoardMapState(toMap["name"], window.parent.thisTeam, fromMap["battalionsToMove"]);
+			SetBoardMapState(toMap["name"], thisTeam, fromMap["battalionsToMove"]);
 
 		document.querySelector("#Battlestate").children[1].removeEventListener("click", SetBattleWinnerEagle);
 		document.querySelector("#Battlestate").children[2].removeEventListener("click", SetBattleWinnerRaven);

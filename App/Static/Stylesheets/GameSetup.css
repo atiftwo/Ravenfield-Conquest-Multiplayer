@@ -8,6 +8,7 @@
 	border-radius: 10px;
 
 	background-color: black;
+	box-shadow: 2.25px 2.25px 8px black;
 }
 .DimmerBox {
 	position: absolute;
