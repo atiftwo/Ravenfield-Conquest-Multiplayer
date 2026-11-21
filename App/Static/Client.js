@@ -1,128 +1,78 @@
-// GUI Elements
-initialJoinMenu = document.querySelector(".DimmerBox");
-
-teamIndicator = document.querySelector("#thisTeam");
-
-money = document.querySelector("#money");
-researchPoints = document.querySelector("#researchPoints");
-totalBattalions = document.querySelector("#totalBattalions");
-
-endTurnButton = document.querySelector("#endTurnBtn");
-
-battleboardMaps = {
-	"eagleCitadel": document.querySelector(".Battleboard#eagleCitadel")
-}
-
-turnIndicator = document.querySelector("#turnIndicator");
-
-timeIndicator = document.querySelector("#timeIndicator");
-dayCounter = document.querySelector("#dayCounter");
-
 // Global variables and settings
-thisTeam = "eagle";
+let thisTeam = "none";
+let currentTeamInTurn = "none2";
+let lockControls = false;
 
-document.domain = "127.0.0.1";
-document.querySelector(".Battleboard").children[0].domain = "127.0.0.1";
-// document.querySelector(".Battleboard").children[0].onload = function() {
-// 	document.querySelector(".Battleboard").children[0].contentDocument.body.prepend("Battleboard.html");
-// };
+// GUI Elements
+let initialJoinMenu = document.querySelector(".GameSetup").parentElement;
+let battleStatusMenu = document.querySelector(".BattleStatus").parentElement;
 
-function InitClientSettings(teamName) {
-	thisTeam = teamName;
-	teamIndicator.innerHTML = (teamName == "eagle") ? "Eagle" : "Raven";
+let teamIndicator = document.querySelector("#thisTeam");
 
-	UpdateTeamStatistics();
-	UpdateGeneralStatistics();
+let money = document.querySelector("#money");
+let researchPoints = document.querySelector("#researchPoints");
+let totalBattalions = document.querySelector("#totalBattalions");
 
-	IsItMyTurn();
+let endTurnButton = document.querySelector("#endTurnBtn");
 
-	initialJoinMenu.style.display = "none";
+let turnIndicator = document.querySelector("#turnIndicator");
+
+let timeIndicator = document.querySelector("#timeIndicator");
+let dayCounter = document.querySelector("#dayCounter");
+
+function SetRavenColourTheme() {
+	window.CSS.registerProperty({
+		name: "--teamColour",
+		syntax: "<color>",
+		inherits: false,
+		initialValue: "rgb(233, 64, 64)",
+	});
+	window.CSS.registerProperty({
+		name: "--teamColour2",
+		syntax: "<color>",
+		inherits: false,
+		initialValue: "rgb(238, 126, 126)",
+	});
+
+	teamIndicator.classList.add("Raven");
 }
-async function IsItMyTurn() {
-	const response = await fetch("GetCurrentTeam",
-		{
-			method: "POST",
-			body: JSON.stringify({}),
-			headers: {
-				"Content-type": "Application/json; charset=UTF-8"
-			}
-		}
-	);
-	const result = await response.json();
-	if (result["team"] == thisTeam) {
-		turnIndicator.innerHTML = (result["team"] == "eagle") ? "Eagle's turn" : "Raven's turn";
+async function SyncCurrentTeamInTurn() {
+	const result = (await (await fetch("GetCurrentTeam", {
+		method:"GET",
+		headers: {"Content-type": "Application/json; charset=UTF-8"}
+	})).json())["team"];
+
+	if (currentTeamInTurn == result)
+		return;
+
+	currentTeamInTurn = result;
+	turnIndicator.innerHTML = (currentTeamInTurn == "eagle") ? "Eagle's turn" : "Raven's turn";
+	SyncMapTableFully();
+	SyncStatistics()
+
+	if (currentTeamInTurn == thisTeam) {
+		lockControls = false;
 		endTurnButton.style.display = "block";
 	} else {
-		turnIndicator.innerHTML = (result["team"] == "eagle") ? "Eagle's turn" : "Raven's turn";
+		lockControls = true;
 		endTurnButton.style.display = "none";
 	}
 }
-// setInterval(IsItMyTurn, 2000);
 
-function EndTurn() {
-	const response = fetch("EndTurn",
-		{
-			method: "POST",
-			body: JSON.stringify({"team": thisTeam}),
-			headers: {"Content-type": "Application/json; charset=UTF-8"}
-		}
-	);
+function InitClientSettings(teamName) {
+	thisTeam = teamName;
 
-	UpdateTeamStatistics();
-	UpdateGeneralStatistics();
+	if (teamName == "raven") {
+		teamIndicator.innerHTML = "Raven";
 
-	endTurnButton.style.display = "none";
+		SetRavenColourTheme();
+	}
+	initialJoinMenu.style.display = "none";
+
+	SyncMapTableFully();
+	SyncCurrentTeamInTurn();
+	SyncStatistics();
 }
 
-async function UpdateTeamStatistics() {
-	const response = await fetch("RetrieveStatistics",
-		{
-			method: "POST",
-			body: JSON.stringify({"team": thisTeam}),
-			headers: {
-				"Content-type": "Application/json; charset=UTF-8",
-				"Get-Team-Statistics": true
-				// "Get-General-Statistics": true
-			}
-		}
-	);
-	const result = await response.json();
-
-	money.innerHTML = '$' + result["money"];
-	researchPoints.innerHTML = result["researchPoints"];
-	totalBattalions.innerHTML = result["totalBattalions"] + "/" + result["maxBattalions"];
-}
-async function UpdateGeneralStatistics() {
-	const response = await fetch("RetrieveStatistics",
-		{
-			method: "POST",
-			body: JSON.stringify({"team": thisTeam}),
-			headers: {
-				"Content-type": "Application/json; charset=UTF-8",
-				// "Get-Team-Statistics": true
-				"Get-General-Statistics": true
-			}
-		}
-	);
-	const result = await response.json();
-
-	timeIndicator.innerHTML = result["time"];
-	dayCounter.innerHTML = "Day " + result["day"];
-}
-
-// function GetGold() {
-// 	const response = fetch("RetrieveStatistics",
-// 		{
-// 			method: "POST",
-// 			body: JSON.stringify({
-// 				fieldToGet: "gold"
-// 			}),
-// 			headers: {
-// 				"Content-type": "application/json; charset=UTF-8"
-// 			}
-// 		}
-// 	);
-// 	response.json().then((data) => {
-// 		print(data);
-// 	});
-// }
+setInterval((e) => {if (lockControls) {SyncCurrentTeamInTurn(); SyncMapTableChanges();}}, 1000);
+SyncMapTableFully();

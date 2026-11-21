@@ -9,19 +9,41 @@ def EndTurn():
 	GameFunctions.EndTurn(request.json["team"])
 	return f"{{\"status\": 200}}", 200
 
-@flaskApp.post("/RetrieveStatistics")
-def RetrieveStatistics():
-	team = GameFunctions.GameSettings.teamEagle if request.json["team"] == "eagle" else GameFunctions.GameSettings.teamRaven
+@flaskApp.get("/GetTeamStatistics/eagle")
+def GetTeamStatisticsEagle():
+	team = GameFunctions.GameSettings.teamEagle
 	data = {
 		"money": team.money,
 		"researchPoints": team.researchPoints,
 		"totalBattalions": GameFunctions.GetTeamBattalionsCount(team),
 		"maxBattalions": GameFunctions.GameSettings.maxBattalions,
-		"time": GameFunctions.GameSettings.currentTime,
-		"day": GameFunctions.GameSettings.dayCounter,
-		"currentTeam": GameFunctions.GameSettings.teamInTurn.name
+		"currentTime": GameFunctions.GameSettings.currentTime,
+		"dayCounter": GameFunctions.GameSettings.dayCounter,
+		"currentTeamInTurn": GameFunctions.GameSettings.teamInTurn.name
 	}
 	return data, 200
+@flaskApp.get("/GetTeamStatistics/raven")
+def GetTeamStatisticsRaven():
+	team = GameFunctions.GameSettings.teamRaven
+	data = {
+		"money": team.money,
+		"researchPoints": team.researchPoints,
+		"totalBattalions": GameFunctions.GetTeamBattalionsCount(team),
+		"maxBattalions": GameFunctions.GameSettings.maxBattalions,
+		"currentTime": GameFunctions.GameSettings.currentTime,
+		"dayCounter": GameFunctions.GameSettings.dayCounter,
+		"currentTeamInTurn": GameFunctions.GameSettings.teamInTurn.name
+	}
+	return data, 200
+
+
+@flaskApp.get("/GetCurrentTeam")
+def GetCurrentTeam():
+	return {"team": GameSettings.teamInTurn.name}, 200
+
+# Board move related functions
+
+changedMapTables = dict()
 
 @flaskApp.post("/MakeMove")
 def MakeMove():
@@ -31,9 +53,14 @@ def MakeMove():
 	lose = True if ("hasLost" in request.json and request.json["hasLost"] == True) else False
 
 	GameFunctions.MakeMove(GameSettings.mapList[fromMapName], GameSettings.mapList[toMapName], battalionsToMove, lose)
+	
+	changedMapTables[fromMapName] = 1
+	changedMapTables[toMapName] = 1
+
 	return {"status": 200}, 200
 
-@flaskApp.get("/GetMapState")
+# OPTIMISE l8r
+@flaskApp.get("/GetMapState/Full")
 def GetMapState():
 	tmpDict = dict()
 	for key, item in GameSettings.mapList.items():
@@ -43,6 +70,22 @@ def GetMapState():
 	# 	sampleDict = item.AsDict()
 	# 	dictAsStr += f"\"{key}\": {sampleDict}"
 	# dictAsStr += '}'
+	return json.dumps(tmpDict), 200
+
+initialFetchDone = False
+@flaskApp.get("/GetMapState/Changes")
+def GetMapChanges():
+	tmpDict = dict()
+	for key in changedMapTables:
+		tmpDict.update({key: GameSettings.mapList[key].AsDict()})
+	if (tmpDict.__len__() == 0):
+		return "{}", 200
+	global initialFetchDone
+	if (initialFetchDone):
+		changedMapTables.clear()
+		initialFetchDone = False
+	else:
+		initialFetchDone = True
 	return json.dumps(tmpDict), 200
 
 @flaskApp.post("/IsMoveAllowed")

@@ -1,11 +1,7 @@
-body {
-	width: 100%;
+.Battleboard {
+	float: right;
+	width: 80%;
 	height: 100%;
-
-	background-image: radial-gradient(rgb(40, 40, 46) 2px, transparent 2px);
-	background-size: 19px 19px;
-	background-color: rgb(35, 35, 43);
-	/* background: linear-gradient(to right, rgb(35, 35, 43), rgb(45, 45, 53)); */
 }
 
 .Map {
@@ -36,22 +32,6 @@ body {
 	line-height: 80px;
 	transition: 0.1s;
 }
-
-.Map .Eagle {
-	background: rgb(42, 44, 165);
-}
-.Map .Raven {
-	background: brown;
-}
-.Map :hover {
-	transition: 0.1s;
-	background: rgba(255, 255, 255, 0.014);
-}
-
-.Elevated {
-	transform: translateY(-15px);
-}
-
 .Map p {
 	text-align: center;
 	letter-spacing: 20%;
@@ -59,70 +39,65 @@ body {
 	width: 140%;
 	transform: translateX(-10%);
 }
+.Map .Key p {
+	display: inline;
+	font-size: 15px;
+}
+
+
+.Map .Eagle {
+	background: rgb(42, 44, 165);
+}
+.Map .Eagle:hover {
+	transition: 0.1s;
+	background: rgba(42, 44, 165, 0.829);
+}
+.Map .Eagle.Immobile {
+	background: rgb(95, 94, 146);
+}
+
+.Map .Raven {
+	background: brown;
+}
+.Map .Raven:hover {
+	transition: 0.1s;
+	background: rgba(165, 42, 42, 0.829);
+}
+.Map .Raven.Immobile {
+	background: rgb(146, 94, 94);
+}
+
+.Elevated {
+	transform: translateY(-15px);
+}
+
 
 #moveButton {
 	display: none;
 	position: fixed;
 	float: right;
 
-	right: 1.5%;
-	bottom: 1.5%;
+	right: 2%;
+	bottom: 4%;
 
-	padding: 20px 60px;
+	width: 20%;
+	padding-top: 2%;
+	padding-bottom: 2%;
+	padding-right: 2%;
 	transform: skewX(-6deg);
 
 	text-align: right;
-	font-size: 1.8vw;
+	font-size: 1.3vw;
 	letter-spacing: 15%;
 	text-transform: uppercase;
 
-	background-color: rgb(48, 48, 65);
-	box-shadow: 3px 3px rgb(65, 65, 150);
+	background: radial-gradient(ellipse at bottom, rgba(107, 107, 233, 0.377), rgba(52, 52, 230, 0.445));
+	box-shadow: 1vw 1vw rgba(65, 65, 150, 0.39);
 	border: none;
+
+	z-index: 5;
 }
 
-button {
-	text-transform: uppercase;
-	letter-spacing: 20%;
-
-	padding: 5%;
-	width: 70%;
-	margin: 3% 15%;
-	transform: skewX(-6deg);
-
-	border: none;
-	background: radial-gradient(ellipse at bottom, rgba(126, 126, 238, 0.253), rgba(64, 64, 233, 0.418));
-}
-button :hover {
+#moveButton:hover {
 	background: rgb(64, 64, 233);
-}
-
-#Battlestate {
-	position: fixed;
-	top: calc(50% - 100px);
-	left: calc(50% - 200px);
-
-	width: 400px;
-	height: 200px;
-	border-radius: 10px;
-
-	background-color: black;
-}
-#Battlestate h3 {
-	width: 100%;
-
-	text-transform: uppercase;
-	letter-spacing: 20%;
-
-	text-align: center;
-}
-
-.DimmerBox {
-	position: fixed;
-
-	width: 100%;
-	height: 100%;
-
-	background-color: rgba(0, 0, 0, 0.801);
-	z-index: 10;
 }

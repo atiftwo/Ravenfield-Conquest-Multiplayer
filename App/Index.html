@@ -5,16 +5,16 @@
 	<link rel="stylesheet" href="Static/Stylesheets/Dashboard.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/GameSetup.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/Battleboard.css"></link>
+	<link rel="stylesheet" href="Static/Stylesheets/BattleStatus.css"></link>
 	<script src="Static/Battleboard.js" defer></script>
+	<script src="Static/Statistics.js" defer></script>
 	<script src="Static/Client.js" defer></script>
 </head>
 <body>
-	<div class="DimmerBox">
+	<div class="Dimmer">
 		<div class="GameSetup">
-			<span>
-				<button onclick="InitClientSettings('eagle')">Team Eagle</button>
-				<button onclick="InitClientSettings('raven')">Team Raven</button>
-			</span>
+			<button onclick="InitClientSettings('eagle')">Team Eagle</button>
+			<button class="Raven" onclick="InitClientSettings('raven')">Team Raven</button>
 		</div>
 	</div>
 
@@ -29,53 +29,54 @@
 			<h5 id="turnIndicator">Eagle's turn</h5>
 	
 			<h5 id="timeIndicator">Night</h5>
-			<h5 id="dayCounter" style="margin-bottom: 2%;">Day 1</h5>
+			<h5 id="dayCounter" style="margin-bottom: 6%;">Day 1</h5>
 
 			<button id="endTurnBtn" onclick="EndTurn()">End Turn</button>
 			<div class="TeamColorband"></div>
+		</div>
+	</div>
+
+	<div class="Dimmer" style="display: none;">
+		<div class="BattleStatus">
+			<h3>Battle Winner</h3>
+			<button onclick="MakeMoveBattleCompletion('eagle')">Team Eagle</button>
+			<button class="Raven" onclick="MakeMoveBattleCompletion('raven')">Team Raven</button>
 		</div>
 	</div>
 	<div class="Battleboard">
 		<button onclick="MakeMove()" id="moveButton">Move</button>
 		<div style="position: relative; width: 100%; height: 100%;">
 			<div onclick="ChooseMove(0, 'eagleCitadel')" style="left: calc(15% - 50px); top: calc(50% - 50px);" class="Map">
-				<div class="Key Eagle">2</div>
+				<div class="Key Eagle">2<p>/2</p></div>
 				<p>Eagle Citadel</p>
 			</div>
 			<div onclick="ChooseMove(1, 'rafts')" style="left: calc(25% - 50px); top: calc(25% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key"><p>0<p>/0</p></div>
 				<p>Rafts</p>
 			</div>
 			<div onclick="ChooseMove(2, 'tunnel')" style="left: calc(25% - 50px); top: calc(75% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key">0<p>/0</p></div>
 				<p>Tunnel</p>
 			</div>
 			<div onclick="ChooseMove(3, 'desert')" style="left: calc(50% - 50px); top: calc(30% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key">0<p>/0</p></div>
 				<p>Desert</p>
 			</div>
 			<div onclick="ChooseMove(4, 'archipelago')" style="left: calc(50% - 50px); top: calc(70% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key">0<p>/0</p></div>
 				<p>Archipelago</p>
 			</div>
 			<div onclick="ChooseMove(5, 'desertHill')" style="left: calc(75% - 50px); top: calc(25% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key">0<p>/0</p></div>
 				<p>Desert Hill</p>
 			</div>
 			<div onclick="ChooseMove(6, 'twinIslands')" style="left: calc(75% - 50px); top: calc(75% - 50px);" class="Map">
-				<div class="Key">0</div>
+				<div class="Key">0<p>/0</p></div>
 				<p>Twin Islands</p>
 			</div>
 			<div onclick="ChooseMove(7, 'ravenCitadel')" style="left: calc(85% - 50px); top: calc(50% - 50px);" class="Map">
-				<div class="Key Raven">2</div>
+				<div class="Key Raven">2<p>/2</p></div>
 				<p>Raven Citadel</p>
-			</div>
-		</div>
-		<div class="DimmerBox Invisible">
-			<div id="Battlestate">
-				<h3>Battle Winner</h3>
-				<button onclick="">Team Eagle</button>
-				<button onclick="" style="background: radial-gradient(ellipse at bottom, rgba(238, 126, 126, 0.253), rgba(233, 64, 64, 0.418));">Team Raven</button>
 			</div>
 		</div>
 	</div>

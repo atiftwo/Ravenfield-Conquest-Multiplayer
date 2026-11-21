@@ -3,6 +3,7 @@ class Team:
 
 	money = 250
 	researchPoints = 10
+	vehicleList = {}
 	upgradeList = {}
 
 	def __init__(self, name):
@@ -10,13 +11,14 @@ class Team:
 class Map:
 	mapName = str()
 	occupyingTeam = None
+
 	battalions = 0
+	battalionsMobile = 0
 
 	surroundingMaps = set([str])
 
 	moneyProduction = 0
 	researchPointProduction = 0
-	battalionsMobile = 3
 
 	isEngagementMap = False
 
@@ -27,6 +29,7 @@ class Map:
 		self.moneyProduction = cashProd
 		self.researchPointProduction = rpProd
 		self.surroundingMaps = surroundingMaps
+		self.battalionsMobile = battalionsCount
 		self.isEngagementMap = engagementMap
 	
 	def IsASurroundingMap(self, map):
@@ -65,3 +68,4 @@ mapList = {
 	"twinIslands": Map("twinIslands", None, 0, 100, 0, ["ravenCitadel", "archipelago"], True),
 	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, ["twinIslands", "desertHill"], False)
 }
+

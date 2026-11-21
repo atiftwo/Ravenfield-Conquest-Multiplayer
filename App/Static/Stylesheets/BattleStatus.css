@@ -1,0 +1,50 @@
+.BattleStatus {
+	position: absolute;
+	top: calc(50% - 125px);
+	left: calc(50% - 200px);
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+
+	width: 400px;
+	height: 250px;
+	border-radius: 10px;
+
+	background-color: rgb(11 11 22 / 79%);
+	box-shadow: 2.25px 2.25px 8px rgb(0 0 0);
+}
+
+.BattleStatus * {
+	text-transform: uppercase;
+	letter-spacing: 20%;
+	font-size: 12px;
+}
+
+.BattleStatus button {
+	padding: 5%;
+	width: 200px;
+	/* width: 70%; */
+	margin: 1% 25%;
+
+	transform: skewX(-6deg);
+
+	border: none;
+	background: radial-gradient(ellipse at bottom, rgba(126, 126, 238, 0.253), rgba(64, 64, 233, 0.418));
+	transition: 0.1s;
+}
+
+.BattleStatus .Raven {
+	background: radial-gradient(ellipse at bottom, rgba(238, 126, 126, 0.253), rgba(233, 64, 64, 0.418));
+}
+
+.BattleStatus button:hover {
+	transform: skewX(-6deg) translateX(10px);
+	box-shadow: 2px 2px rgb(106, 106, 172);
+	transition: 0.1s;
+}
+
+.BattleStatus .Raven:hover {
+	box-shadow: 2px 2px rgb(172, 106, 106);
+}

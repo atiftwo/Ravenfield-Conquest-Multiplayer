@@ -5,8 +5,9 @@
 	width: 20%;
 
 	background-color: rgb(31, 31, 36);
-	box-shadow: 2.25px 2.25px 8px black;
+	box-shadow: 2.25px 2.25px 8px #191919;
 }
+
 
 .Dashboard h3 {
 	display: inline-block;
@@ -32,14 +33,23 @@
 	text-decoration: underline solid rgb(133, 133, 218) 0.2vmax;
 }
 
+.Dashboard h3 .Raven {
+	color:rgb(233, 64, 64);
+	text-decoration: underline solid rgb(218, 133, 133) 0.2vmax;
+}
+
+
+
 .Dashboard h5 {
 	font-size: 1.1vw;
 	margin: 1% 8%;
 	border-bottom: 0.1rem solid rgb(78, 78, 88);
+	margin-bottom: 7%;
 }
 .Dashboard h5 p {
 	font-size: 1.3vw;
 }
+
 
 .Dashboard .Footer {
 	position: absolute;
@@ -57,20 +67,23 @@
 	text-transform: uppercase;
 	letter-spacing: 20%;
 
+	margin-left: 15%;
+	margin-right: 15%;
+	margin-bottom: 7%;
+
 	padding: 5%;
 	width: 70%;
-	margin: 7% 15%;
 	transform: skewX(-6deg);
 
 	border: none;
-	background: radial-gradient(ellipse at bottom, rgba(126, 126, 238, 0.253), rgba(64, 64, 233, 0.418));
+	background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--teamColour2) 25.3%, transparent), color-mix(in srgb, var(--teamColour) 41.8%, transparent));
 }
-.Dashboard .Footer button :hover {
-	background: rgb(64, 64, 233);
+.Dashboard .Footer button:hover {
+	background: var(--teamColour);
 }
+
 .Dashboard .Footer .TeamColorband {
-	/* background: radial-gradient(ellipse at bottom, rgb(238, 126, 126), rgb(233, 64, 64)); */
-	background: radial-gradient(ellipse at bottom, rgb(126, 126, 238), rgb(64, 64, 233));
+	background: radial-gradient(ellipse at bottom, var(--teamColour2), var(--teamColour));
 
 	display: block;
 	/* margin-left: -0.8vw; */
