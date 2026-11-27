@@ -18,8 +18,8 @@ def EndTurn(team):
 	if (GameSettings.currentTime == "Night"):
 		GameSettings.dayCounter += 1
 		GameSettings.currentTime == "Day"
-		return
-	GameSettings.currentTime = "Night" if GameSettings.currentTime == "Afternoon" else "Afternoon"
+	else:
+		GameSettings.currentTime = "Night" if GameSettings.currentTime == "Afternoon" else "Afternoon"
 
 def IsMoveAllowed(fromMap : Map, toMap : Map, battalionsToMove):
 	# if (fromMap.occupyingTeam != GameSettings.teamInTurn):
@@ -34,7 +34,7 @@ def IsMoveAllowed(fromMap : Map, toMap : Map, battalionsToMove):
 
 	if (toMap.occupyingTeam != GameSettings.teamInTurn and toMap.occupyingTeam != None):
 		if (toMap.battalions == 0):
-			return 1
+			return 0
 		return 2
 	
 	return 0

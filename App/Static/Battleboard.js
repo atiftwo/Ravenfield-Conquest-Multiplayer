@@ -13,6 +13,48 @@ let mapTable = {
 	"ravenCitadel": ["ravenCitadel", "raven", 2, {"twinIslands": 1, "desertHill": 1}, 7, 2]
 }
 
+async function SetActionMenu() {
+	let html = "\n<div class=\"ActionMenu\">" +
+	"\n	<h3>+4 Research. +$200 Money</h3>" +
+	"\n	<button onclick=\"ChooseMove(1, 'rafts')\">Select</button>" +
+	"\n	<button style=\"display: none;\" onclick=\"\">Buy Unit</button>" +
+	"\n</div>";
+
+	const result = await (await fetch("GetMapEconomy", {
+		method: "GET",
+		headers: {"Content-type": "Application/json; charset=UTF-8"}
+	})).json();
+
+	mapTableKeys = Object.keys(mapTable);
+	allMapsInBoard.forEach((element, elementIndex) => {
+		element.innerHTML = element.innerHTML + html;
+
+		let child0 = element.children[2];
+		// console.log(child0);
+
+		child0.style.display = "none";
+		element.addEventListener('click', (e) => {
+			child0.style.display = (child0.style.display == 'none') ? 'block' : 'none';
+		});
+
+		let currentMapName = mapTableKeys[elementIndex];
+		let currentResult = result[currentMapName];
+
+		child0.children[0].innerHTML = `+${currentResult[0]} Research. +$${currentResult[1]} Money`;
+		child0.children[1].addEventListener('click', (e) => {
+			ChooseMove(elementIndex, currentMapName);
+		});
+
+		if (currentResult[2] != 0) {
+			let child2 = child0.children[2];
+			child2.style.display = "block";
+			child2.innerHTML = `Buy Unit ($${currentResult[2]})`;
+			child2.addEventListener('click', (e) => {BuyUnits(currentMapName)});
+		}
+	});
+}
+
+
 function UpdateBoardSingleMapGUI(mapName) {
 	let occupiant = mapTable[mapName][1];
 	let unitCount = mapTable[mapName][2];
@@ -165,4 +207,9 @@ async function MakeMove() {
 
 	moveButton.style.display = "none";
 	fromMap["battalionsToMove"] = 0;
+}
+
+
+async function BuyUnits(mapName) {
+	
 }

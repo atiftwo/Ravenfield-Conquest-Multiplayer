@@ -42,13 +42,36 @@
 
 .Dashboard h5 {
 	font-size: 1.1vw;
-	margin: 1% 8%;
+	margin: 0% 8%;
 	border-bottom: 0.1rem solid rgb(78, 78, 88);
 	margin-bottom: 7%;
 }
 .Dashboard h5 p {
 	font-size: 1.3vw;
+	margin: 3% 0%;
 }
+
+.Dashboard .PurchaseButton {
+	text-transform: uppercase;
+	letter-spacing: 20%;
+
+	margin-left: 10%;
+	margin-right: 10%;
+	margin-bottom: 7%;
+
+	padding: 5%;
+	width: 80%;
+	/* transform: skewX(-6deg); */
+
+	border: none;
+	background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--teamColour2) 25.3%, transparent), color-mix(in srgb, var(--teamColour) 41.8%, transparent));
+}
+.Dashboard .PurchaseButton:hover {
+	box-shadow: 2px 2px rgb(106, 106, 172);
+
+	background: var(--teamColour);
+}
+
 
 
 .Dashboard .Footer {

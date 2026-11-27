@@ -21,6 +21,7 @@ class Map:
 	researchPointProduction = 0
 
 	isEngagementMap = False
+	unitCost = 0
 
 	def __init__(self, mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps, engagementMap):
 		self.mapName = mapName
@@ -31,6 +32,7 @@ class Map:
 		self.surroundingMaps = surroundingMaps
 		self.battalionsMobile = battalionsCount
 		self.isEngagementMap = engagementMap
+		self.unitCost = 0
 	
 	def IsASurroundingMap(self, map):
 		for item in self.surroundingMaps:
@@ -69,3 +71,6 @@ mapList = {
 	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, ["twinIslands", "desertHill"], False)
 }
 
+mapList["eagleCitadel"].unitCost = 100
+mapList["archipelago"].unitCost = 200
+mapList["ravenCitadel"].unitCost = 100

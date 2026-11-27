@@ -74,5 +74,6 @@ function InitClientSettings(teamName) {
 	SyncStatistics();
 }
 
+SetActionMenu();
 setInterval((e) => {if (lockControls) {SyncCurrentTeamInTurn(); SyncMapTableChanges();}}, 1000);
 SyncMapTableFully();

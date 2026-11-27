@@ -4,10 +4,13 @@ import Backend.TeamSystem.GameFunctions as GameFunctions
 import Backend.TeamSystem.GameSettings as GameSettings
 import json
 
-@flaskApp.post("/EndTurn")
-def EndTurn():
-	GameFunctions.EndTurn(request.json["team"])
-	return f"{{\"status\": 200}}", 200
+# Buy and sell upgrades
+
+
+# Saving and loading
+
+
+# Retrieval and End Turn
 
 @flaskApp.get("/GetTeamStatistics/eagle")
 def GetTeamStatisticsEagle():
@@ -36,6 +39,17 @@ def GetTeamStatisticsRaven():
 	}
 	return data, 200
 
+@flaskApp.get("/GetMapEconomy")
+def GetMapEconomy():
+	dataDict = dict()
+	for key, item in GameSettings.mapList.items():
+		dataDict[key] = [item.moneyProduction, item.researchPointProduction, item.unitCost]
+	return dataDict
+
+@flaskApp.post("/EndTurn")
+def EndTurn():
+	GameFunctions.EndTurn(request.json["team"])
+	return f"{{\"status\": 200}}", 200
 
 @flaskApp.get("/GetCurrentTeam")
 def GetCurrentTeam():
