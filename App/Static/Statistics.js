@@ -24,6 +24,7 @@ async function EndTurn() {
 	purchaseButton.style.display = "none";
 	moveButton.style.display = "none";
 	endTurnButton.style.display = "none";
+	lastOpenedMenu.style.display = "none";
 
 	SyncStatistics();
 	SyncMapTableFully();

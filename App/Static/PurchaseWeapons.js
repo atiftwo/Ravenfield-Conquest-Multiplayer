@@ -80,7 +80,7 @@ let weaponsTree = {
 		"name": "Patriot",
         "moneyCost": 100,
         "researchPointCost": 15,
-        "unlocks": ["patriotGl", "reconLlr"],
+        "unlocks": ["patriotGl", "reconLrr"],
 		"dependency": ["signalDmr"],
         "position": 3,
 		"unlocked": false
@@ -89,7 +89,7 @@ let weaponsTree = {
 		"name": "SL-Defender",
         "moneyCost": 100,
         "researchPointCost": 10,
-        "unlocks": ["reconLlr", "automatico"],
+        "unlocks": ["reconLrr", "automatico"],
 		"dependency": ["signalDmr"],
         "position": 3,
 		"unlocked": false
@@ -159,9 +159,12 @@ let weaponsTree = {
     }
 }
 
+RenderWeaponTreeViewInitial();
 window.addEventListener("message", (event) => {
 	thisTeam = event.data;
 	if (thisTeam == "raven") SetRavenColourTheme();
+	SyncTeamWeaponTreeView();
+
 });
 function SetRavenColourTheme() {
 	window.CSS.registerProperty({
@@ -177,8 +180,7 @@ function SetRavenColourTheme() {
 		initialValue: "rgb(238, 126, 126)",
 	});
 }
-SyncTeamWeaponTreeView(false);
-RenderWeaponTreeViewInitial();
+// SyncTeamWeaponTreeView(false);
 
 function ReRenderTreeItem(key, element = null, reciprocate = false) {
 	if (element == null) element = document.querySelector('.ItemHolders #' + key);

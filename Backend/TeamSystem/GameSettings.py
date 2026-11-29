@@ -149,7 +149,7 @@ weaponsTree = {
 		"name": "Patriot",
         "moneyCost": 100,
         "researchPointCost": 15,
-        "unlocks": ["patriotGl", "reconLlr"],
+        "unlocks": ["patriotGl", "reconLrr"],
 		"dependency": ["signalDmr"],
         "position": 3
     },
@@ -157,7 +157,7 @@ weaponsTree = {
 		"name": "SL-Defender",
         "moneyCost": 100,
         "researchPointCost": 10,
-        "unlocks": ["reconLlr", "automatico"],
+        "unlocks": ["reconLrr", "automatico"],
 		"dependency": ["signalDmr"],
         "position": 3
     },
