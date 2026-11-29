@@ -17,7 +17,7 @@ let weaponsTree = {
 		"name": "M1 Garret/Greaser",
 		"moneyCost": 0,
 		"researchPointCost": 5,
-		"unlocks": ["357condor", "signalDmr", "dagger"],
+		"unlocks": ["n357condor", "signalDmr", "dagger"],
 		"dependency": ["standardIssue"],
 		"position": 1,
 		"unlocked": false

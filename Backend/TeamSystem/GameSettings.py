@@ -8,6 +8,10 @@ class Team:
 
 	def __init__(self, name):
 		self.name = name
+		self.weaponryList = ["standardIssue"]
+		self.vehicleList = []
+		self.researchPoints = 10
+		self.money = 250
 
 class Map:
 	mapName = str()
@@ -89,7 +93,7 @@ weaponsTree = {
 		"name": "M1 Garret/Greaser",
 		"moneyCost": 0,
 		"researchPointCost": 5,
-		"unlocks": ["357condor", "signalDmr", "dagger"],
+		"unlocks": ["n357condor", "signalDmr", "dagger"],
 		"dependency": ["standardIssue"],
 		"position": 1
 	},
