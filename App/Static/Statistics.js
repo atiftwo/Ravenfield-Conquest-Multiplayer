@@ -21,9 +21,14 @@ async function EndTurn() {
 
 	lockControls = true;
 
+	purchaseButton.style.display = "none";
 	moveButton.style.display = "none";
 	endTurnButton.style.display = "none";
 
 	SyncStatistics();
 	SyncMapTableFully();
 }
+
+window.addEventListener('message', (event) => {
+	if (event.data == "SyncStatistics") SyncStatistics();
+});

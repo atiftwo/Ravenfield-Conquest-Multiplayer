@@ -109,3 +109,20 @@ def IsMoveAllowed():
 	battalionsToMove = request.json["units"]
 
 	return {"state": GameFunctions.IsMoveAllowed(GameSettings.mapList[fromMapName], GameSettings.mapList[toMapName], battalionsToMove)}, 200
+
+# Weapon tree
+
+@flaskApp.get("/GetWeaponTree")
+def GetWeaponTree():
+	return GameSettings.weaponsTree
+
+@flaskApp.post("/BuyWeapon")
+def BuyWeapon():
+	return {"bought": (True if GameFunctions.BuyWeapon(
+		GameSettings.teamEagle if request.json["team"] == "eagle" else GameSettings.teamRaven,
+		request.json["weapon"]
+	) else False)}
+
+@flaskApp.post("/GetTeamWeaponTree")
+def GetTeamWeaponTree():
+	return GameSettings.teamEagle.weaponryList if request.json["team"] == "eagle" else GameSettings.teamRaven.weaponryList

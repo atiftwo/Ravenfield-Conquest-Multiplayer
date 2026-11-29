@@ -15,11 +15,17 @@ def EndTurn(team):
 	if (GameSettings.turnsMade == 0):
 		GameSettings.turnsMade = 1
 		return
-	if (GameSettings.currentTime == "Night"):
-		GameSettings.dayCounter += 1
-		GameSettings.currentTime == "Day"
-	else:
-		GameSettings.currentTime = "Night" if GameSettings.currentTime == "Afternoon" else "Afternoon"
+
+	match GameSettings.currentTime:
+		case "Night":
+			GameSettings.dayCounter += 1
+			GameSettings.currentTime == "Morning"
+		case "Afternoon":
+			GameSettings.currentTime = "Night"
+		case "Morning":
+			GameSettings.currentTime = "Afternoon"
+		case _:
+			GameSettings.currentTime = "Morning"
 
 def IsMoveAllowed(fromMap : Map, toMap : Map, battalionsToMove):
 	# if (fromMap.occupyingTeam != GameSettings.teamInTurn):
@@ -61,3 +67,22 @@ def GetTeamBattalionsCount(team : Team):
 		if mapType.occupyingTeam == team:
 			overallCount += mapType.battalions
 	return overallCount
+
+def BuyWeapon(team : Team, weaponName : str):
+	weaponDict = GameSettings.weaponsTree[weaponName]
+	moneyCost = weaponDict["moneyCost"]
+	rpCost = weaponDict["researchPointCost"]
+
+	if (team.money < moneyCost or team.researchPoints < rpCost):
+		return False
+
+	for key in weaponDict["dependency"]:
+		if (key not in team.weaponryList):
+			return False
+
+	team.money -= moneyCost
+	team.researchPoints -= rpCost
+
+	team.weaponryList.append(weaponName)
+
+	return True

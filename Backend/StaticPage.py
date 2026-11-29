@@ -28,6 +28,10 @@ def GetStaticContent(link):
 			response = make_response(open("App/Static/" + link, 'r+b'))
 			response.content_type = "font/otf"
 			return response
+		elif (str(link).endswith(".webp")):
+			response = make_response(open("App/Static/" + link, 'r+b').read())
+			response.content_type = "image/*"
+			return response
 
 		response = make_response(open("App/Static/" + link).read())
 		if (request.headers["Accept"].find("text/css") != -1):

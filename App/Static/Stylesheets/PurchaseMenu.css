@@ -1,15 +1,15 @@
 .PurchaseMenu {
 	position: absolute;
-	top: calc(50% - 250px);
-	left: calc(50% - 450px);
+	top: 7.5%;
+	left: 10%;
 
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
 
-	width: 900px;
-	height: 500px;
+	width: 80%;
+	height: 85%;
 	border-radius: 10px;
 
 	background-color: rgb(11 11 22 / 79%);
@@ -22,9 +22,9 @@
 	font-size: 12px;
 }
 .PurchaseMenu .Tab {
-	position: fixed;
-	top: calc(50% - 250px);
-	left: calc(50% - 625px);
+	position: absolute;
+	top: 0;
+	left: -11.5%;
 }
 
 .PurchaseMenu button {
@@ -38,19 +38,21 @@
 	transform: skewX(-6deg);
 
 	border: none;
-	background: radial-gradient(ellipse at bottom, rgba(126, 126, 238, 0.253), rgba(64, 64, 233, 0.418));
+	background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--teamColour2) 25.3%, transparent), color-mix(in srgb, var(--teamColour) 41.8%, transparent));
 	
 	transition: 0.1s;
 }
-
-.PurchaseMenu .Raven {
-	background: radial-gradient(ellipse at bottom, rgba(238, 126, 126, 0.253), rgba(233, 64, 64, 0.418));
+.PurchaseMenu .BackButton {
+	font-size: 8px;
+	
+	padding: 4%;
+	padding-right: 20%;
 }
 
 .PurchaseMenu button:hover {
 	transition: 0.1s;
 	padding-right: 40%;
-	background: radial-gradient(ellipse at bottom, rgb(126 126 238 / 47%), rgb(64 64 233 / 63%));
+	background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--teamColour2) 47%, transparent), color-mix(in srgb, var(--teamColour) 63%, transparent));
 }
 
 .PurchaseMenu .Raven:hover {

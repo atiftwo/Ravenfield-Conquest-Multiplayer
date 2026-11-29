@@ -3,11 +3,12 @@ class Team:
 
 	money = 250
 	researchPoints = 10
-	vehicleList = {}
-	upgradeList = {}
+	vehicleList = []
+	weaponryList = ["standardIssue"]
 
 	def __init__(self, name):
 		self.name = name
+
 class Map:
 	mapName = str()
 	occupyingTeam = None
@@ -55,7 +56,7 @@ maxBattalions = 15
 # Context
 teamInTurn = teamEagle
 
-currentTime = "Day"
+currentTime = "Morning"
 dayCounter = 0
 turnsMade = 0
 
@@ -74,3 +75,142 @@ mapList = {
 mapList["eagleCitadel"].unitCost = 100
 mapList["archipelago"].unitCost = 200
 mapList["ravenCitadel"].unitCost = 100
+
+weaponsTree = {
+	"standardIssue": {
+		"name": "Standard Issue",
+		"moneyCost": 0,
+		"researchPointCost": 0,
+		"unlocks": ["garretGreaser", "resupply"],
+		"dependency": [],
+		"position": 0
+	},
+	"garretGreaser": {
+		"name": "M1 Garret/Greaser",
+		"moneyCost": 0,
+		"researchPointCost": 5,
+		"unlocks": ["357condor", "signalDmr", "dagger"],
+		"dependency": ["standardIssue"],
+		"position": 1
+	},
+	"resupply": {
+		"name": "Resupply",
+		"moneyCost": 0,
+		"researchPointCost": 3,
+		"unlocks": ["tacticalGrenade", "nightVision"],
+		"dependency": ["standardIssue"],
+		"position": 1
+	},
+	"dagger": {
+		"name": "Dagger",
+		"moneyCost": 20,
+		"researchPointCost": 10,
+		"unlocks": ["slamR"],
+		"dependency": ["garretGreaser"],
+		"position": 2
+	},
+	"signalDmr": {
+		"name": "Signal DMR",
+		"moneyCost": 50,
+		"researchPointCost": 7,
+		"unlocks": ["slamR", "slDefender", "patriot"],
+		"dependency": ["garretGreaser"],
+		"position": 2
+	},
+	"n357condor": {
+		"name": ".357 Condor",
+		"moneyCost": 20,
+		"researchPointCost": 3,
+		"unlocks": [],
+		"dependency": ["garretGreaser"],
+		"position": 2
+	},
+	"nvGoggles": {
+		"name": "Night Vision",
+        "moneyCost": 50,
+        "researchPointCost": 3,
+        "unlocks": ["suppressors"],
+		"dependency": ["resupply"],
+        "position": 2
+    },
+	"tacticalGrenade": {
+		"name": "Tactical Grenades",
+        "moneyCost": 20,
+        "researchPointCost": 5,
+        "unlocks": ["thumper"],
+		"dependency": ["resupply"],
+        "position": 2
+    },
+    "patriot": {
+		"name": "Patriot",
+        "moneyCost": 100,
+        "researchPointCost": 15,
+        "unlocks": ["patriotGl", "reconLlr"],
+		"dependency": ["signalDmr"],
+        "position": 3
+    },
+    "slDefender": {
+		"name": "SL-Defender",
+        "moneyCost": 100,
+        "researchPointCost": 10,
+        "unlocks": ["reconLlr", "automatico"],
+		"dependency": ["signalDmr"],
+        "position": 3
+    },
+    "slamR": {
+		"name": "Slam-R",
+        "moneyCost": 50,
+        "researchPointCost": 10,
+        "unlocks": [],
+		"dependency": ["signalDmr", "dagger"],
+        "position": 3
+    },
+    "patriotGl": {
+		"name": "Patriot GL",
+        "moneyCost": 200,
+        "researchPointCost": 10,
+        "unlocks": [],
+		"dependency": ["patriot", "thumper"],
+        "position": 4
+    },
+	"reconLrr": {
+		"name": "Recon LRR",
+        "moneyCost": 100,
+        "researchPointCost": 10,
+        "unlocks": ["scalpel"],
+		"dependency": ["patriot", "slDefender"],
+        "position": 4
+    },
+	"automatico": {
+		"name": "Automatico",
+        "moneyCost": 100,
+        "researchPointCost": 7,
+        "unlocks": [],
+		"dependency": ["slDefender"],
+        "position": 4
+    },
+	"scalpel": {
+		"name": "Scalpel",
+        "moneyCost": 200,
+        "researchPointCost": 20,
+        "unlocks": [],
+		"dependency": ["reconLrr"],
+        "position": 4
+    },
+    "thumper": {
+		"name": "Thumper",
+        "moneyCost": 100,
+        "researchPointCost": 10,
+        "unlocks": ["patriotGl"],
+		"dependency": ["tacticalGrenade"],
+        "position": 3
+    },
+	"suppressors": {
+		"name": "Suppressors",
+        "moneyCost": 20,
+        "researchPointCost": 5,
+        "unlocks": [],
+		"dependency": ["nvGoggles"],
+        "position": 3
+    }
+}

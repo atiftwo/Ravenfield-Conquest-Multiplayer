@@ -1,38 +1,53 @@
 <!DOCTYPE html>
 <html>
 	<link rel="stylesheet" href="Stylesheets/General.css">
+	<link rel="stylesheet" href="Stylesheets/PurchaseWeapons.css">
 	<script src="PurchaseWeapons.js" defer></script>
-
-	<style>
-		body {
-			background-image: linear-gradient(#28282e91 2px, transparent 2px), linear-gradient(to right, #28282e91 2px, transparent 2px);
-			background-size: 32px 32px;
-			background-color: #23232b6b;
-		}
-		.ItemHolders div {
-			position: absolute;
-			width: 200px;
-			height: 112.25px;
-		}
-		.ItemHolders div img {
-			display: block;
-			width: 100%;
-			/* height: 100%; */
-		}
-		.ItemHolders div p {
-			/* width: 100%; */
-			display: block;
-			text-align: center;
-		}
-	</style>
 </html>
-<body>
-	<div></div>
+<body style="padding: 35%">
 	<div class="ItemHolders">
-		<div style="left: calc(50% - 100px); top: calc(22% - 56.125px)">
+		<!-- <div style="left: calc(50% - 100px); top: calc(22% - 56.125px)">
 			<img src="Images/Weapons/RK_Rifle.webp">
-			<p>RK-44: $0 + 0 R.P.</p>
+			<div class="Menu2 Acquirable">
+				<h3>$0 Money</h3>
+				<h3>0 Research</h3>
+				<button style="display: none;">Buy</button>
+			</div>
+			<h3>Standard Issue</h3>
+		</div> -->
+		<div id="standardIssue" style="left: calc(50% - 100px); top: calc(22% - 56.125px);">
 		</div>
-		<div>Greaser</div>
+			<div id="garretGreaser" style="left: calc(70% - 100px); top: calc(50% - 56.125px);">
+			</div>
+			<div id="resupply" style="left: calc(30% - 100px); top: calc(50% - 56.125px);">
+			</div>
+				<div id="nvGoggles" style="left: calc(-5% - 100px); top: calc(78% - 56.125px);">
+				</div>
+				<div id="tacticalGrenade" style="left: calc(27% - 100px); top: calc(78% - 56.125px);">
+				</div>
+					<div id="suppressors" style="left: calc(-5% - 100px); top: calc(106% - 56.125px);">
+					</div>
+					<div id="thumper" style="left: calc(27% - 100px); top: calc(106% - 56.125px);">
+					</div>
+				<div id="n357condor" style="left: calc(58% - 100px); top: calc(78% - 56.125px);">
+				</div>
+				<div id="signalDmr" style="left: calc(90% - 100px); top: calc(78% - 56.125px);">
+				</div>
+				<div id="dagger" style="left: calc(122% - 100px); top: calc(78% - 56.125px);">
+				</div>
+					<div id="patriot" style="left: calc(58% - 100px); top: calc(106% - 56.125px);">
+					</div>
+					<div id="slDefender" style="left: calc(90% - 100px); top: calc(106% - 56.125px);">
+					</div>
+					<div id="slamR" style="left: calc(122% - 100px); top: calc(106% - 56.125px);">
+					</div>
+						<div id="patriotGl" style="left: calc(58% - 100px); top: calc(134% - 56.125px);">
+						</div>
+						<div id="reconLrr" style="left: calc(90% - 100px); top: calc(134% - 56.125px);">
+						</div>
+							<div id="scalpel" style="left: calc(90% - 100px); top: calc(162% - 56.125px);">
+							</div>
+						<div id="automatico" style="left: calc(122% - 100px); top: calc(134% - 56.125px);">
+						</div>
 	</div>
 </body>

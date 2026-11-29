@@ -7,12 +7,13 @@ let lockControls = false;
 let initialJoinMenu = document.querySelector(".GameSetup").parentElement;
 let battleStatusMenu = document.querySelector(".BattleStatus").parentElement;
 
-let teamIndicator = document.querySelector("#thisTeam");
+let teamIndicator = document.querySelector("#teamIndicator");
 
 let money = document.querySelector("#money");
 let researchPoints = document.querySelector("#researchPoints");
 let totalBattalions = document.querySelector("#totalBattalions");
 
+let purchaseButton = document.querySelector(".PurchaseButton");
 let endTurnButton = document.querySelector("#endTurnBtn");
 
 let turnIndicator = document.querySelector("#turnIndicator");
@@ -53,9 +54,11 @@ async function SyncCurrentTeamInTurn() {
 	if (currentTeamInTurn == thisTeam) {
 		lockControls = false;
 		endTurnButton.style.display = "block";
+		purchaseButton.style.display = "block";
 	} else {
 		lockControls = true;
 		endTurnButton.style.display = "none";
+		purchaseButton.style.display = "none";
 	}
 }
 
@@ -68,6 +71,8 @@ function InitClientSettings(teamName) {
 		SetRavenColourTheme();
 	}
 	initialJoinMenu.style.display = "none";
+
+	document.querySelector("iframe").contentWindow.postMessage(thisTeam, "*");
 
 	SyncMapTableFully();
 	SyncCurrentTeamInTurn();
