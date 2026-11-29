@@ -3,13 +3,13 @@ class Team:
 
 	money = 250
 	researchPoints = 10
-	vehicleList = []
+	vehicleList = ["groundTransport", "mg"]
 	weaponryList = ["standardIssue"]
 
 	def __init__(self, name):
 		self.name = name
+		self.vehicleList = ["groundTransport", "mg"]
 		self.weaponryList = ["standardIssue"]
-		self.vehicleList = []
 		self.researchPoints = 10
 		self.money = 250
 
@@ -217,4 +217,111 @@ weaponsTree = {
 		"dependency": ["nvGoggles"],
         "position": 3
     }
+}
+
+vehiclesTree = {
+	"groundTransport": {
+		"name": "Ground Transport",
+		"moneyCost": 0,
+		"researchPointCost": 0,
+		"unlocks": ["rhino", "buzzard", "razorback", "prowler"],
+		"dependency": [],
+		"position": 0
+	},
+	"mg": {
+		"name": "MG Turret",
+		"moneyCost": 0,
+		"researchPointCost": 0,
+		"unlocks": ["razorbackMg", "antiTankTurret"],
+		"dependency": [],
+		"position": 0
+	},
+	"prowler": {
+		"name": "Prowler",
+		"moneyCost": 50,
+		"researchPointCost": 5,
+		"unlocks": ["mudskipper"],
+		"dependency": ["groundTransport"],
+		"position": 1
+	},
+	"mudskipper": {
+		"name": "Mudskipper",
+		"moneyCost": 100,
+		"researchPointCost": 15,
+		"unlocks": [],
+		"dependency": ["prowler"],
+		"position": 2
+	},
+	"rhino": {
+		"name": "Rhino",
+		"moneyCost": 50,
+		"researchPointCost": 10,
+		"unlocks": ["attackBoat", "cassowary"],
+		"dependency": ["groundTransport"],
+		"position": 1
+	},
+	"attackBoat": {
+		"name": "Attack Boat",
+		"moneyCost": 100,
+		"researchPointCost": 10,
+		"unlocks": [],
+		"dependency": ["rhino"],
+		"position": 2
+	},
+	"buzzard": {
+		"name": "Buzzard",
+		"moneyCost": 50,
+		"researchPointCost": 10,
+		"unlocks": ["cassowary", "blackbird"],
+		"dependency": ["groundTransport"],
+		"position": 1
+	},
+	"cassowary": {
+		"name": "Cassowary",
+		"moneyCost": 100,
+		"researchPointCost": 15,
+		"unlocks": [],
+		"dependency": ["buzzard"],
+		"position": 2
+	},
+	"blackbird": {
+		"name": "Blackbird",
+		"moneyCost": 100,
+		"researchPointCost": 10,
+		"unlocks": ["raptor"],
+		"dependency": ["buzzard"],
+		"position": 2
+	},
+	"raptor": {
+		"name": "Raptor",
+		"moneyCost": 100,
+		"researchPointCost": 15,
+		"unlocks": [],
+		"dependency": ["blackbird"],
+		"position": 3
+	},
+	"razorbackMg": {
+		"name": "Razorback MG",
+		"moneyCost": 0,
+		"researchPointCost": 5,
+		"unlocks": [],
+		"dependency": ["mg", "groundTransport"],
+		"position": 1
+	},
+	"antiTankTurret": {
+		"name": "Anti-Tank Turret",
+		"moneyCost": 0,
+		"researchPointCost": 5,
+		"unlocks": ["antiAirTurrent"],
+		"dependency": ["mg"],
+		"position": 1
+	},
+	"antiAirTurrent": {
+		"name": "Anti-Air Turret",
+		"moneyCost": 0,
+		"researchPointCost": 5,
+		"unlocks": [],
+		"dependency": ["antiTankTurret"],
+		"position": 2
+	}
 }

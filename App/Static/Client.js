@@ -72,7 +72,9 @@ function InitClientSettings(teamName) {
 	}
 	initialJoinMenu.style.display = "none";
 
-	document.querySelector("iframe").contentWindow.postMessage(thisTeam, "*");
+	document.querySelectorAll("iframe").forEach((e) => {
+		e.contentWindow.postMessage(thisTeam, "*")
+	});
 
 	SyncMapTableFully();
 	SyncCurrentTeamInTurn();

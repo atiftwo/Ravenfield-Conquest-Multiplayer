@@ -23,11 +23,13 @@
 		<div class="PurchaseMenu">
 			<h3>Purchase Weapons/Vehicles</h3>
 			<div class="Tab">
-				<button>Buy Vehicles</button>
-				<button>Buy Upgrades</button>
+				<button onclick="document.querySelector('#weaponMenu').style.display = 'none'; document.querySelector('#vehicleMenu').style.display = 'block';">Buy Vehicles</button>
+				<button onclick="document.querySelector('#weaponMenu').style.display = 'block'; document.querySelector('#vehicleMenu').style.display = 'none';">Buy Weapons</button>
 				<button class="BackButton" onclick="this.parentElement.parentElement.parentElement.style.display = 'none';">Back</button>
 			</div>
-			<iframe style="border: none;" src="Static/PurchaseWeapons.html" width="100%" height="100%">
+			<iframe id="weaponMenu" style="border: none;" src="Static/PurchaseWeapons.html" width="100%" height="100%">
+			</iframe>
+			<iframe id="vehicleMenu" style="display: none; border: none;" src="Static/PurchaseVehicles.html" width="100%" height="100%">
 			</iframe>
 		</div>
 	</div>
