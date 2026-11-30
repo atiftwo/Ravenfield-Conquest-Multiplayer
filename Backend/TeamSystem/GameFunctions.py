@@ -112,7 +112,7 @@ def BuyVehicle(team : Team, weaponName : str):
 
 def BuyUnits(team : Team, map : Map):
 	if (map.occupyingTeam != GameSettings.teamInTurn or map.occupyingTeam != team or
-		team.money < map.unitCost):
+		team.money < map.unitCost or map.battalions > 3):
 			return False
 		
 	team.money -= map.unitCost

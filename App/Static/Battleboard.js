@@ -216,19 +216,19 @@ async function MakeMove() {
 
 		case 2:
 		//GetTeamWeaponTree
-		async function QuickFetch(address, team) {
-			return await (fetch(address, {
+		function QuickFetch(address, team) {
+			return (fetch(address, {
 				method: "POST",
 				headers: {"Content-type": "Application/json; charset=UTF-8"},
 				body: JSON.stringify({"team": team})
-			}).then(response => response.json()));
-		}
+			})).then(response => response.json()).then(data => data["text"]);
+		};
 
-		b_vehiclesEagle.innerHTML = (await QuickFetch("GetTeamVehicleTree", "eagle")).join(' ');
-		b_weaponsEagle.innerHTML = (await QuickFetch("GetTeamWeaponTree", "eagle")).join(' ');
+		b_vehiclesEagle.innerHTML = (await QuickFetch("GetTeamVehicleTreeFormatted", "eagle"));
+		b_weaponsEagle.innerHTML = (await QuickFetch("GetTeamWeaponTreeFormatted", "eagle"));
 
-		b_vehiclesRaven.innerHTML = (await QuickFetch("GetTeamVehicleTree", "raven")).join(' ');
-		b_weaponsRaven.innerHTML = (await QuickFetch("GetTeamWeaponTree", "raven")).join(' ');
+		b_vehiclesRaven.innerHTML = (await QuickFetch("GetTeamVehicleTreeFormatted", "raven"));
+		b_weaponsRaven.innerHTML = (await QuickFetch("GetTeamWeaponTreeFormatted", "raven"));
 
 		battleStatusMenu.style.display = "block";
 		break;

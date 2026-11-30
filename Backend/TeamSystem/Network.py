@@ -154,3 +154,28 @@ def BuyVehicle():
 @flaskApp.post("/GetTeamVehicleTree")
 def GetTeamVehicleTree():
 	return GameSettings.teamEagle.vehicleList if request.json["team"] == "eagle" else GameSettings.teamRaven.vehicleList
+
+
+# Formatted
+
+@flaskApp.post("/GetTeamVehicleTreeFormatted")
+def GetTeamVehicleTreeFormatted():
+	listOfItems = GameSettings.teamEagle.vehicleList if request.json["team"] == "eagle" else GameSettings.teamRaven.vehicleList
+	
+	builtString = ""
+	for item in listOfItems:
+		builtString += GameSettings.vehiclesTree[item]["name"] + ", "
+	builtString = builtString[0:-2]
+
+	return {"text": builtString}, 200
+
+@flaskApp.post("/GetTeamWeaponTreeFormatted")
+def GetTeamWeaponTreeFormatted():
+	listOfItems = GameSettings.teamEagle.weaponryList if request.json["team"] == "eagle" else GameSettings.teamRaven.weaponryList
+	
+	builtString = ""
+	for item in listOfItems:
+		builtString += GameSettings.weaponsTree[item]["name"] + ", "
+	builtString = builtString[0:-2]
+
+	return {"text": builtString}, 200
