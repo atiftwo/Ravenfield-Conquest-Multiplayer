@@ -179,3 +179,34 @@ def GetTeamWeaponTreeFormatted():
 	builtString = builtString[0:-2]
 
 	return {"text": builtString}, 200
+
+# Saving and loading
+
+import json
+
+@flaskApp.get("/Save")
+def Save():
+	dataDict = {
+		"eagle": GameSettings.teamEagle.__dict__,
+		"raven": GameSettings.teamRaven.__dict__,
+		"mapData": {"eagleCitadel": [2, 2, "eagle"]}
+	}
+	for key, map in GameSettings.mapList.items():
+		dataDict["mapData"][key] = [map.battalions, map.battalionsMobile, "none" if map.occupyingTeam == None else map.occupyingTeam.name]
+	
+	open("SAVEFILE.save", "wt").write(json.dumps(dataDict))
+	return {"status": 200}, 200
+
+@flaskApp.get("/Load")
+def Load():
+	try:
+		data : dict = json.loads(open("SAVEFILE.save", "rt").read())
+		GameSettings.teamEagle.__dict__ = data["eagle"]
+		GameSettings.teamRaven.__dict__ = data["raven"]
+		for key, array in data["mapData"].items():
+			GameSettings.mapList[key].battalions = array[0]
+			GameSettings.mapList[key].battalionsMobile = array[1]
+			GameSettings.mapList[key].occupyingTeam = GameSettings.teamEagle if array[2] == "eagle" else (GameSettings.teamRaven if array[2] == "raven" else None)
+		return {"status": 200}, 200
+	except:
+		return {"status": 500}, 500
