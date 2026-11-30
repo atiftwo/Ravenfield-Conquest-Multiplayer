@@ -5,7 +5,7 @@ let lockControls = false;
 
 // GUI Elements
 let initialJoinMenu = document.querySelector(".GameSetup").parentElement;
-let battleStatusMenu = document.querySelector(".BattleStatus").parentElement;
+let battleStatusMenu = document.querySelector(".BattleStatus").parentElement.parentElement;
 
 let teamIndicator = document.querySelector("#teamIndicator");
 

@@ -110,6 +110,17 @@ def IsMoveAllowed():
 
 	return {"state": GameFunctions.IsMoveAllowed(GameSettings.mapList[fromMapName], GameSettings.mapList[toMapName], battalionsToMove)}, 200
 
+@flaskApp.post("/BuyUnits")
+def BuyUnits():
+	state = GameFunctions.BuyUnits(
+		GameSettings.teamEagle if request.json["team"] == "eagle" else GameSettings.teamRaven,
+		GameSettings.mapList[request.json["map"]]
+	)
+	if state:
+		changedMapTables[request.json["map"]] = 1
+		return {"bought": True}
+	return {"bought": False}
+
 # Weapon tree
 
 @flaskApp.get("/GetWeaponTree")
@@ -126,3 +137,20 @@ def BuyWeapon():
 @flaskApp.post("/GetTeamWeaponTree")
 def GetTeamWeaponTree():
 	return GameSettings.teamEagle.weaponryList if request.json["team"] == "eagle" else GameSettings.teamRaven.weaponryList
+
+
+
+@flaskApp.get("/GetVehicleTree")
+def GetVehicleTree():
+	return GameSettings.vehiclesTree
+
+@flaskApp.post("/BuyVehicle")
+def BuyVehicle():
+	return {"bought": (True if GameFunctions.BuyVehicle(
+		GameSettings.teamEagle if request.json["team"] == "eagle" else GameSettings.teamRaven,
+		request.json["weapon"]
+	) else False)}
+
+@flaskApp.post("/GetTeamVehicleTree")
+def GetTeamVehicleTree():
+	return GameSettings.teamEagle.vehicleList if request.json["team"] == "eagle" else GameSettings.teamRaven.vehicleList

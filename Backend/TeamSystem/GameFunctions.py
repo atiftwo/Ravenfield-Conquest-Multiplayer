@@ -86,3 +86,32 @@ def BuyWeapon(team : Team, weaponName : str):
 	team.weaponryList.append(weaponName)
 
 	return True
+
+def BuyVehicle(team : Team, weaponName : str):
+	weaponDict = GameSettings.vehiclesTree[weaponName]
+	moneyCost = weaponDict["moneyCost"]
+	rpCost = weaponDict["researchPointCost"]
+
+	if (team.money < moneyCost or team.researchPoints < rpCost):
+		return False
+
+	for key in weaponDict["dependency"]:
+		if (key not in team.vehicleList):
+			return False
+
+	team.money -= moneyCost
+	team.researchPoints -= rpCost
+
+	team.vehicleList.append(weaponName)
+
+	return True
+
+def BuyUnits(team : Team, map : Map):
+	if (map.occupyingTeam != GameSettings.teamInTurn or map.occupyingTeam != team or
+		team.money < map.unitCost):
+			return False
+		
+	team.money -= map.unitCost
+	map.battalions += 1
+	map.battalionsMobile += 1
+	return True

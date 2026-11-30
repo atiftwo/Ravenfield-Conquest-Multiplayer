@@ -179,6 +179,13 @@ async function MakeMoveBattleCompletion(winner) {
 	await SyncMapTableChanges();
 	ResetBothMaps();
 }
+
+const b_vehiclesRaven = document.querySelector("#b_vehiclesRaven");
+const b_weaponsRaven = document.querySelector("#b_weaponsRaven");
+
+const b_vehiclesEagle = document.querySelector("#b_vehiclesEagle");
+const b_weaponsEagle = document.querySelector("#b_weaponsEagle");
+
 async function MakeMove() {
 	if (lockControls) return;
 
@@ -195,12 +202,27 @@ async function MakeMove() {
 			method:"POST",
 			headers: {"Content-type": "Application/json; charset=UTF-8"},
 			body: JSON.stringify({"from": fromMap["name"], "to": toMap["name"], "units": fromMap["battalionsToMove"]})
-		})
+		});
 		await SyncMapTableChanges();
 		ResetBothMaps();
 		break;
 
 		case 2:
+		//GetTeamWeaponTree
+		const QuickFetch = (address, team) => {
+			return (await ((await fetch(address, {
+				method: "POST",
+				headers: {"Content-type": "Application/json; charset=UTF-8"},
+				body: JSON.stringify({"team": team})
+			})).json()));
+		}
+
+		b_vehiclesEagle.innerHTML = QuickFetch("GetTeamVehicleTree", "eagle").join(' ');
+		b_weaponsEagle.innerHTML = QuickFetch("GetTeamWeaponTree", "eagle").join(' ');
+
+		b_vehiclesRaven.innerHTML = QuickFetch("GetTeamVehicleTree", "raven").join(' ');
+		b_weaponsRaven.innerHTML = QuickFetch("GetTeamWeaponTree", "raven").join(' ');
+
 		battleStatusMenu.style.display = "block";
 		break;
 
@@ -214,5 +236,14 @@ async function MakeMove() {
 
 
 async function BuyUnits(mapName) {
-	
+	const result = await ((await fetch("BuyUnits", {
+		method: "POST",
+		headers: {"Content-type": "Application/json; charset=UTF-8"},
+		body: JSON.stringify({"team": thisTeam, "map": mapName})
+	})).json());
+
+	if (result["bought"] != true) return;
+
+	await SyncMapTableChanges();
+	await SyncStatistics();
 }

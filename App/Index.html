@@ -35,10 +35,27 @@
 	</div>
 	
 	<div class="Dimmer" style="display: none;">
-		<div class="BattleStatus">
-			<h3>Battle Winner</h3>
-			<button onclick="MakeMoveBattleCompletion('eagle')">Team Eagle</button>
-			<button class="Raven" onclick="MakeMoveBattleCompletion('raven')">Team Raven</button>
+		<div class="BattleStatusHolder">
+			<div class="BattleStatus">
+				<h3>Eagle Configuration</h3>
+				<div class="BattleStatus-Additional-Data">
+					<h5>Vehicles:</h3>
+					<h3 id="b_vehiclesEagle">Cassowary, Blackbird, Razorback</h3>
+					<h5>Weapon Arsenal:</h3>
+					<h3 id="b_weaponsEagle">SIND, RK44, Greaser, SIND, RK44, Greaser, SIND, RK44, Greaser</h3>
+					<button onclick="MakeMoveBattleCompletion('eagle')">Team Eagle</button>
+				</div>
+			</div>
+			<div class="BattleStatus">
+				<h3>Raven Configuration</h3>
+				<div class="BattleStatus-Additional-Data">
+					<h5>Vehicles:</h3>
+					<h3 id="b_vehiclesRaven">Cassowary, Raptor, Razorback</h3>
+					<h5>Weapon Arsenal:</h3>
+					<h3 id="b_weaponsRaven">SIND, RK44, Garret</h3>
+					<button class="Raven" onclick="MakeMoveBattleCompletion('raven')">Team Raven</button>
+				</div>
+			</div>
 		</div>
 	</div>
 
@@ -69,6 +86,15 @@
 		<div style="position: relative; width: 100%; height: 100%;">
 			<!-- Elements -->
 			<div style="left: calc(15% - 50px); top: calc(50% - 50px);" class="Map">
+				<!-- <div class="ActionMenu">
+					<h3>+4 Research. +$200 Money</h3>
+					<button>Buy Units</button>
+					<button Select</button>
+				</div> -->
+				<div class="Key Eagle">2<p>/2</p></div>
+				<p class="Name">Eagle Citadel</p>
+			</div>
+			<div style="left: calc(50% - 50px); top: calc(50% - 50px);" class="Map">
 				<!-- <div class="ActionMenu">
 					<h3>+4 Research. +$200 Money</h3>
 					<button>Buy Units</button>

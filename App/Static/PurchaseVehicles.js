@@ -8,7 +8,7 @@ let vehiclesTree = {
 		"name": "Ground Transport",
 		"moneyCost": 0,
 		"researchPointCost": 0,
-		"unlocks": ["rhino", "buzzard", "razorback", "prowler"],
+		"unlocks": ["rhino", "buzzard", "razorbackMg", "prowler"],
 		"dependency": [],
 		"position": 0,
 		"unlocked": true
