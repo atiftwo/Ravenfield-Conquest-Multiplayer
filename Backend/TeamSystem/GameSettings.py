@@ -65,19 +65,41 @@ dayCounter = 0
 turnsMade = 0
 
 mapList = {
-	# (mapName, occupyingTeam, battalionsCount, cashProd, rpProd, surroundingMaps):
-	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 200, 4, ["rafts", "tunnel"], False),
-	"rafts": Map("rafts", None, 0, 100, 0, ["eagleCitadel", "desert"], True),
-	"tunnel": Map("tunnel", None, 0, 100, 0, ["eagleCitadel", "archipelago"], True),
-	"desert": Map("desert", None, 0, 200, 3, ["desertHill", "rafts"], False),
-	"archipelago": Map("archipelago", None, 0, 200, 3, ["twinIslands", "tunnel"], False),
-	"desertHill": Map("desertHill", None, 0, 200, 3, ["ravenCitadel", "desert"], True),
-	"twinIslands": Map("twinIslands", None, 0, 100, 0, ["ravenCitadel", "archipelago"], True),
-	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 200, 4, ["twinIslands", "desertHill"], False)
+	# (mapName, occupyingTeam, battalionsCount, cashProd, researchProd, surroundingMaps, engagementMap):
+	"eagleCitadel": Map("eagleCitadel", teamEagle, 2, 100, 3, ["island", "riverDelta"], False),
+	"island": Map("island", None, 0, 100, 0, ["eagleCitadel", "tunnel"], False),
+	"riverDelta": Map("riverDelta", None, 0, 0, 5, ["eagleCitadel", "rafts"], False),
+	"tunnel": Map("tunnel", None, 0, 20, 0, ["island", "coastline", "dustbowl"], True),
+	"rafts": Map("rafts", None, 0, 20, 0, ["riverDelta", "frozenTemple", "dustbowl"], True),
+	"frozenTemple": Map("frozenTemple", None, 0, 0, 5, ["rafts", "glacier"], False),
+	"dustbowl": Map("dustbowl", None, 0, 0, 5, ["desertHill", "twinIslands", "tunnel", "rafts", "glacier"], False),
+	"glacier": Map("glacier", None, 0, 20, 0, ["frozenTemple", "mountainPass", "dustbowl"], True),
+	"coastline": Map("coastline", None, 0, 100, 0, ["twinIslands", "tunnel"], False),
+	"mountainPass": Map("mountainPass", None, 0, 20, 0, ["desertHill", "glacier"], False),
+	"desertHill": Map("desertHill", None, 0, 0, 1, ["canyon", "dustbowl", "mountainPass"], True),
+	"twinIslands": Map("twinIslands", None, 0, 20, 0, ["archipelago", "dustbowl", "coastline"], True),
+	"canyon": Map("canyon", None, 0, 0, 5, ["ravenCitadel", "desertHill"], False),
+	"archipelago": Map("archipelago", None, 0, 100, 0, ["ravenCitadel", "twinIslands"], False),
+	"ravenCitadel": Map("ravenCitadel", teamRaven, 2, 100, 3, ["archipelago", "canyon"], False)
 }
 
+# (mapName, occupyingTeam, battalionsCount, surroundingMaps, elementIndex, mobileUnits):
+# "eagleCitadel": ["eagleCitadel", "eagle", 2, {"rafts": 1, "tunnel": 1}, 0, 2],
+# i = 0
+# for key in mapList:
+# 	currentMap = mapList[key]
+# 	team = "none" if currentMap.occupyingTeam == None else currentMap.occupyingTeam.name
+
+# 	surroundingMapsList = str()
+# 	for map in currentMap.surroundingMaps:
+# 		surroundingMapsList += f'"{map}": 1,'
+# 	surroundingMapsList = surroundingMapsList[0:-1]
+
+# 	print(f'"{key}": ["{key}", "{team}", {currentMap.battalions}, {{{surroundingMapsList}}}, {i}, {currentMap.battalions}],')
+# 	i += 1
+
 mapList["eagleCitadel"].unitCost = 100
-mapList["archipelago"].unitCost = 200
+mapList["coastline"].unitCost = 200
 mapList["ravenCitadel"].unitCost = 100
 
 weaponsTree = {

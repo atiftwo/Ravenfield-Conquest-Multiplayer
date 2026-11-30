@@ -31,11 +31,14 @@ def IsMoveAllowed(fromMap : Map, toMap : Map, battalionsToMove):
 	# if (fromMap.occupyingTeam != GameSettings.teamInTurn):
 	# 	return 1
 	if not toMap.IsASurroundingMap(fromMap.mapName):
+		print("A")
 		return 1
 
 	if (fromMap.battalionsMobile < battalionsToMove):
+		print("B")
 		return 1
 	if (fromMap.battalions < battalionsToMove):
+		print("C")
 		return 1
 
 	if (toMap.occupyingTeam != GameSettings.teamInTurn and toMap.occupyingTeam != None):
@@ -46,6 +49,7 @@ def IsMoveAllowed(fromMap : Map, toMap : Map, battalionsToMove):
 	return 0
 
 def MakeMove(fromMap : Map, toMap : Map, battalionsToMove, lose=False):
+	IsMoveAllowed(fromMap, toMap, battalionsToMove)
 	fromMap.battalions -= battalionsToMove
 	fromMap.battalionsMobile -= battalionsToMove
 

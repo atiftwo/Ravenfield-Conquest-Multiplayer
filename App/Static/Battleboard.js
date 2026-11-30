@@ -2,15 +2,22 @@ let allMapsInBoard = document.querySelectorAll(".Map");
 let moveButton = document.querySelector("#moveButton");
 
 let mapTable = {
-	// (mapName, occupyingTeam, battalionsCount, surroundingMaps, elementIndex, isMobile):
-	"eagleCitadel": ["eagleCitadel", "eagle", 2, {"rafts": 1, "tunnel": 1}, 0, 2],
-	"rafts": ["rafts", "none", 0, {"eagleCitadel": 1, "desert": 1}, 1, 0],
-	"tunnel": ["tunnel", "none", 0, {"eagleCitadel": 1, "archipelago": 1}, 2, 0],
-	"desert": ["desert", "none", 0, {"desertHill": 1, "rafts": 1}, 3, 0],
-	"archipelago": ["archipelago", "none", 0, {"twinIslands": 1, "tunnel": 1}, 4, 0],
-	"desertHill": ["desertHill", "none", 0, {"ravenCitadel": 1, "desert": 1}, 5, 0],
-	"twinIslands": ["twinIslands", "none", 0, {"ravenCitadel": 1, "archipelago": 1}, 6, 0],
-	"ravenCitadel": ["ravenCitadel", "raven", 2, {"twinIslands": 1, "desertHill": 1}, 7, 2]
+	// (mapName, occupyingTeam, battalionsCount, surroundingMaps, elementIndex, mobileUnits):
+	"eagleCitadel": ["eagleCitadel", "eagle", 2, {"island": 1,"riverDelta": 1}, 0, 2],
+	"island": ["island", "none", 0, {"eagleCitadel": 1,"tunnel": 1}, 1, 0],
+	"riverDelta": ["riverDelta", "none", 0, {"eagleCitadel": 1,"rafts": 1}, 2, 0],
+	"tunnel": ["tunnel", "none", 0, {"island": 1,"coastline": 1,"dustbowl": 1}, 3, 0],
+	"rafts": ["rafts", "none", 0, {"eagleCitadel": 1,"frozenTemple": 1,"dustbowl": 1}, 4, 0],
+	"frozenTemple": ["frozenTemple", "none", 0, {"rafts": 1,"glacier": 1}, 5, 0],
+	"dustbowl": ["dustbowl", "none", 0, {"desertHill": 1,"twinIslands": 1,"tunnel": 1,"rafts": 1,"glacier": 1}, 6, 0],
+	"glacier": ["glacier", "none", 0, {"frozenTemple": 1,"mountainPass": 1,"dustbowl": 1}, 7, 0],
+	"coastline": ["coastline", "none", 0, {"twinIslands": 1,"tunnel": 1}, 8, 0],
+	"mountainPass": ["mountainPass", "none", 0, {"desertHill": 1,"glacier": 1}, 9, 0],
+	"desertHill": ["desertHill", "none", 0, {"canyon": 1,"dustbowl": 1,"mountainPass": 1}, 10, 0],
+	"twinIslands": ["twinIslands", "none", 0, {"archipelago": 1,"dustbowl": 1,"coastline": 1}, 11, 0],
+	"canyon": ["canyon", "none", 0, {"ravenCitadel": 1,"desertHill": 1}, 12, 0],
+	"archipelago": ["archipelago", "none", 0, {"ravenCitadel": 1,"twinIslands": 1}, 13, 0],
+	"ravenCitadel": ["ravenCitadel", "raven", 2, {"archipelago": 1,"canyon": 1}, 14, 2]
 }
 
 let lastOpenedMenu = null;
@@ -209,19 +216,19 @@ async function MakeMove() {
 
 		case 2:
 		//GetTeamWeaponTree
-		const QuickFetch = (address, team) => {
-			return (await ((await fetch(address, {
+		async function QuickFetch(address, team) {
+			return await (fetch(address, {
 				method: "POST",
 				headers: {"Content-type": "Application/json; charset=UTF-8"},
 				body: JSON.stringify({"team": team})
-			})).json()));
+			}).then(response => response.json()));
 		}
 
-		b_vehiclesEagle.innerHTML = QuickFetch("GetTeamVehicleTree", "eagle").join(' ');
-		b_weaponsEagle.innerHTML = QuickFetch("GetTeamWeaponTree", "eagle").join(' ');
+		b_vehiclesEagle.innerHTML = (await QuickFetch("GetTeamVehicleTree", "eagle")).join(' ');
+		b_weaponsEagle.innerHTML = (await QuickFetch("GetTeamWeaponTree", "eagle")).join(' ');
 
-		b_vehiclesRaven.innerHTML = QuickFetch("GetTeamVehicleTree", "raven").join(' ');
-		b_weaponsRaven.innerHTML = QuickFetch("GetTeamWeaponTree", "raven").join(' ');
+		b_vehiclesRaven.innerHTML = (await QuickFetch("GetTeamVehicleTree", "raven")).join(' ');
+		b_weaponsRaven.innerHTML = (await QuickFetch("GetTeamWeaponTree", "raven")).join(' ');
 
 		battleStatusMenu.style.display = "block";
 		break;
