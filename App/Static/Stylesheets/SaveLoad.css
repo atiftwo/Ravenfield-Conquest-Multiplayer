@@ -1,0 +1,22 @@
+.SaveLoadButtonHolder {
+	position: absolute;
+	z-index: 4;
+	top: 3%;
+	right: 2%;
+}
+
+.SaveLoadButtonHolder button {
+	margin-left: 10%;
+	margin-right: 10%;
+	margin-bottom: 7%;
+
+	padding: 5%;
+	width: 80%;
+	/* transform: skewX(-6deg); */
+
+	border: none;
+	background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--teamColour2) 25.3%, transparent), color-mix(in srgb, var(--teamColour) 41.8%, transparent));
+}
+.SaveLoadButtonHolder button:hover {
+	background: var(--teamColour);
+}

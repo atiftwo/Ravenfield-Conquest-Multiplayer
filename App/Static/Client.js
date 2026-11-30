@@ -73,7 +73,7 @@ function InitClientSettings(teamName) {
 	initialJoinMenu.style.display = "none";
 
 	document.querySelectorAll("iframe").forEach((e) => {
-		e.contentWindow.postMessage(thisTeam, "*")
+		e.contentWindow.postMessage({"type": "setTeam", "team": thisTeam}, "*");
 	});
 
 	SyncMapTableFully();
@@ -84,3 +84,23 @@ function InitClientSettings(teamName) {
 SetActionMenu();
 setInterval((e) => {if (lockControls) {SyncCurrentTeamInTurn(); SyncMapTableChanges();}}, 1000);
 SyncMapTableFully();
+
+function Save() {
+	fetch("Save", {
+		method:"GET",
+		headers: {"Content-type": "Application/json; charset=UTF-8"}
+	});
+}
+async function Load() {
+	await fetch("Load", {
+		method:"GET",
+		headers: {"Content-type": "Application/json; charset=UTF-8"}
+	});
+
+
+	document.querySelectorAll("iframe").forEach((e) => {
+		e.contentWindow.postMessage({"type": "reload"}, "*");
+	});
+
+	InitClientSettings(thisTeam);
+}

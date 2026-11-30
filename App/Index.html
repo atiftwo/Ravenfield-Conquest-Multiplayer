@@ -8,6 +8,7 @@
 	<link rel="stylesheet" href="Static/Stylesheets/Battleboard.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/ActionMenu.css"></link>
 	<link rel="stylesheet" href="Static/Stylesheets/BattleStatus.css"></link>
+	<link rel="stylesheet" href="Static/Stylesheets/SaveLoad.css"></link>
 	<script src="Static/Battleboard.js" defer></script>
 	<script src="Static/Statistics.js" defer></script>
 	<script src="Static/Client.js" defer></script>
@@ -77,6 +78,11 @@
 			<button id="endTurnBtn" onclick="EndTurn()">End Turn</button>
 			<div class="TeamColorband"></div>
 		</div>
+	</div>
+
+	<div class="SaveLoadButtonHolder">
+		<button onclick="Save()">Save</button>
+		<button onclick="Load()">Load</button>
 	</div>
 
 	<div class="Battleboard">
