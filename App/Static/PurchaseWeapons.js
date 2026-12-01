@@ -161,9 +161,13 @@ let weaponsTree = {
 
 RenderWeaponTreeViewInitial();
 window.addEventListener("message", (event) => {
-	thisTeam = event.data;
-	if (thisTeam == "raven") SetRavenColourTheme();
-	SyncTeamWeaponTreeView();
+	data = event.data;
+	if (data["type"] == "setTeam") {
+		thisTeam = data["team"];
+		if (thisTeam == "raven") SetRavenColourTheme();
+		SyncTeamWeaponTreeView();
+	}
+	else if (data["type"] == "reload") SyncTeamWeaponTreeView();
 
 });
 function SetRavenColourTheme() {
